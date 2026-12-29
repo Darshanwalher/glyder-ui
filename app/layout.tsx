@@ -15,8 +15,8 @@ const jetbrains = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Motion Kit — Animated React Components",
-    template: "%s — Motion Kit",
+    default: "Glyder UI — Animated React Components",
+    template: "%s — Glyder UI",
   },
   description:
     "A focused library of animated React components built with Motion, Tailwind CSS, and TypeScript. Preview live and copy or install via the shadcn CLI.",

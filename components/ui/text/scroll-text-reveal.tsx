@@ -28,15 +28,16 @@ export function ScrollTextReveal({
       const target = triggerRef.current;
       if (!target) return;
 
+      const wordsInScope = target.querySelectorAll<HTMLElement>("[data-scrub-word]");
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: reduce)", () => {
-        gsap.set(".mk-scrub-word", { opacity: 1 });
+        gsap.set(wordsInScope, { opacity: 1 });
       });
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         gsap.fromTo(
-          ".mk-scrub-word",
+          wordsInScope,
           { opacity: 0.16 },
           {
             opacity: 1,
@@ -59,17 +60,18 @@ export function ScrollTextReveal({
   );
 
   const inner = (
-    <div
-      ref={triggerRef}
-      className={scoped ? "py-24 px-5" : "py-20"}
-    >
+    <div ref={triggerRef} className={scoped ? "px-5 py-24" : "py-20"}>
       <p
-        className={`font-bold leading-[1.2] tracking-tight text-fg ${
+        className={`font-bold leading-[1.2] tracking-tight text-zinc-950 dark:text-zinc-50 ${
           scoped ? "text-xl sm:text-2xl" : "text-3xl sm:text-5xl"
         } ${className}`}
       >
         {words.map((word, i) => (
-          <span key={i} className="mk-scrub-word mr-[0.28em] inline-block">
+          <span
+            key={i}
+            data-scrub-word
+            className="mr-[0.28em] inline-block"
+          >
             {word}
           </span>
         ))}
@@ -81,9 +83,9 @@ export function ScrollTextReveal({
     return (
       <div
         ref={scrollerRef}
-        className="h-60 w-full overflow-y-auto overscroll-contain rounded-xl border border-border bg-surface"
+        className="h-60 w-full overflow-y-auto overscroll-contain rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900"
       >
-        <p className="px-5 pt-4 text-center text-xs text-fg-muted">
+        <p className="px-5 pt-4 text-center text-xs text-zinc-600 dark:text-zinc-400">
           Scroll inside to illuminate the headline ↓
         </p>
         {inner}

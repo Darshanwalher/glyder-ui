@@ -4,40 +4,53 @@ import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Layers, Sparkles, Zap } from "lucide-react";
 
-const cards = [
-  {
-    id: "speed",
-    title: "60fps springs",
-    description: "Hardware-accelerated transforms with calm damping curves.",
-    metric: "0.9ms",
-    icon: Zap,
-    span: "sm:col-span-2",
-  },
-  {
-    id: "tokens",
-    title: "Token ready",
-    description: "Drops right into light and dark Tailwind v4 themes.",
-    metric: "2 modes",
-    icon: Layers,
-    span: "",
-  },
-  {
-    id: "copy",
-    title: "Copy & own",
-    description: "No locked runtime—install clean source files via shadcn CLI.",
-    metric: "1 cmd",
-    icon: Sparkles,
-    span: "sm:col-span-3",
-  },
-] as const;
+export interface BentoGlowItem {
+  id: string;
+  title: string;
+  description: string;
+  badge?: string;
+  icon: React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
+  spanClassName?: string;
+}
 
-export function BentoGlowGrid() {
+const defaultItems: BentoGlowItem[] = [
+  {
+    id: "springs",
+    title: "Spring physics",
+    description: "Transform-based motion with calm, damped curves.",
+    badge: "Motion",
+    icon: Zap,
+    spanClassName: "sm:col-span-2",
+  },
+  {
+    id: "themes",
+    title: "Theme ready",
+    description: "Standard Tailwind utilities for light and dark mode.",
+    badge: "Light / Dark",
+    icon: Layers,
+    spanClassName: "",
+  },
+  {
+    id: "ownership",
+    title: "Copy & own",
+    description: "Install clean source files directly into your project.",
+    badge: "shadcn CLI",
+    icon: Sparkles,
+    spanClassName: "sm:col-span-3",
+  },
+];
+
+export function BentoGlowGrid({
+  items = defaultItems,
+}: {
+  items?: BentoGlowItem[];
+}) {
   const [hovered, setHovered] = useState<string | null>(null);
   const reduce = useReducedMotion();
 
   return (
     <div className="grid w-full max-w-xl grid-cols-1 gap-3 sm:grid-cols-3">
-      {cards.map((card) => {
+      {items.map((card) => {
         const Icon = card.icon;
         const isActive = hovered === card.id;
         return (
@@ -47,12 +60,12 @@ export function BentoGlowGrid() {
             onPointerLeave={() => setHovered(null)}
             whileHover={reduce ? undefined : { y: -3 }}
             transition={{ type: "spring", stiffness: 360, damping: 26 }}
-            className={`relative overflow-hidden rounded-2xl border p-4 transition-colors ${
-              card.span
+            className={`relative overflow-hidden rounded-2xl border bg-white p-4 transition-colors dark:bg-zinc-900 ${
+              card.spanClassName ?? ""
             } ${
               isActive
-                ? "border-accent-border bg-surface shadow-sm"
-                : "border-border bg-surface"
+                ? "border-[#2b3bd6]/40 shadow-sm dark:border-[#2b3bd6]/60"
+                : "border-zinc-200 dark:border-zinc-800"
             }`}
           >
             <div
@@ -66,21 +79,23 @@ export function BentoGlowGrid() {
               <span
                 className={`inline-flex h-8 w-8 items-center justify-center rounded-lg transition-colors ${
                   isActive
-                    ? "bg-accent text-white"
-                    : "bg-surface-subtle text-fg-muted"
+                    ? "bg-[#2b3bd6] text-white"
+                    : "bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
                 }`}
               >
                 <Icon className="h-4 w-4" aria-hidden />
               </span>
-              <span className="font-mono text-[11px] font-medium text-accent">
-                {card.metric}
-              </span>
+              {card.badge && (
+                <span className="font-mono text-[11px] font-medium text-[#2b3bd6] dark:text-[#8b98ff]">
+                  {card.badge}
+                </span>
+              )}
             </div>
 
-            <h3 className="relative mt-4 text-sm font-bold tracking-tight text-fg">
+            <h3 className="relative mt-4 text-sm font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
               {card.title}
             </h3>
-            <p className="relative mt-1 text-xs leading-relaxed text-fg-muted">
+            <p className="relative mt-1 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
               {card.description}
             </p>
           </motion.div>

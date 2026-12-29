@@ -28,7 +28,7 @@ const defaultItems: RevealListItem[] = [
   },
   {
     title: "Interactive Prototypes",
-    meta: "Next.js · GSAP · Lenis",
+    meta: "Next.js · GSAP · Motion",
     accentLabel: "03",
     gradient: "from-[#0f172a] to-[#2b3bd6]",
   },
@@ -47,22 +47,39 @@ export function CursorRevealList({
 
   useGSAP(
     () => {
-      if (!previewRef.current) return;
-      xTo.current = gsap.quickTo(previewRef.current, "x", {
-        duration: 0.35,
-        ease: "power3.out",
+      const preview = previewRef.current;
+      if (!preview) return;
+
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: reduce)", () => {
+        xTo.current = null;
+        yTo.current = null;
+        gsap.set(preview, { clearProps: "transform" });
       });
-      yTo.current = gsap.quickTo(previewRef.current, "y", {
-        duration: 0.35,
-        ease: "power3.out",
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        xTo.current = gsap.quickTo(preview, "x", {
+          duration: 0.35,
+          ease: "power3.out",
+        });
+        yTo.current = gsap.quickTo(preview, "y", {
+          duration: 0.35,
+          ease: "power3.out",
+        });
       });
+
+      return () => {
+        xTo.current = null;
+        yTo.current = null;
+        mm.revert();
+      };
     },
     { scope: containerRef }
   );
 
   const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!containerRef.current || !xTo.current || !yTo.current) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const rect = containerRef.current.getBoundingClientRect();
     xTo.current(e.clientX - rect.left - 76);
     yTo.current(e.clientY - rect.top - 48);
@@ -75,7 +92,7 @@ export function CursorRevealList({
       ref={containerRef}
       onPointerMove={handleMove}
       onPointerLeave={() => setActive(null)}
-      className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-border bg-surface"
+      className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900"
     >
       {/* Floating GSAP preview badge */}
       <div
@@ -93,7 +110,7 @@ export function CursorRevealList({
         </span>
       </div>
 
-      <ul className="divide-y divide-border">
+      <ul className="divide-y divide-zinc-200 dark:divide-zinc-800">
         {items.map((item, i) => {
           const isCurrent = active === i;
           return (
@@ -103,19 +120,23 @@ export function CursorRevealList({
                 onPointerEnter={() => setActive(i)}
                 onFocus={() => setActive(i)}
                 onBlur={() => setActive(null)}
-                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-surface-subtle/70"
+                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-800/60"
               >
                 <div>
                   <p
                     className={`text-base font-bold tracking-tight transition-colors sm:text-lg ${
-                      isCurrent ? "text-accent" : "text-fg"
+                      isCurrent
+                        ? "text-[#2b3bd6] dark:text-[#8b98ff]"
+                        : "text-zinc-950 dark:text-zinc-50"
                     }`}
                   >
                     {item.title}
                   </p>
-                  <p className="text-xs text-fg-muted">{item.meta}</p>
+                  <p className="text-xs text-zinc-600 dark:text-zinc-400">
+                    {item.meta}
+                  </p>
                 </div>
-                <span className="font-mono text-xs text-fg-muted">
+                <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
                   {item.accentLabel}
                 </span>
               </button>

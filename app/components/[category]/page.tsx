@@ -41,6 +41,10 @@ export default async function CategoryPage({
           Home
         </Link>
         <ChevronRight className="h-3.5 w-3.5" aria-hidden />
+        <Link href="/components" className="hover:text-fg">
+          Components
+        </Link>
+        <ChevronRight className="h-3.5 w-3.5" aria-hidden />
         <span className="capitalize text-fg">{meta.label}</span>
       </nav>
 

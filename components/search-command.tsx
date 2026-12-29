@@ -4,19 +4,31 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Search, X } from "lucide-react";
 import { components } from "../lib/components";
+import { useFocusTrap } from "./use-focus-trap";
 
 export function SearchCommand() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
+  const [shortcutLabel, setShortcutLabel] = useState("Ctrl K");
+  const dialogRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
+
+  useFocusTrap(dialogRef, open);
+
+  useEffect(() => {
+    const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    setShortcutLabel(isMac ? "⌘K" : "Ctrl K");
+  }, []);
 
   const matches = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return components;
     return components.filter((c) =>
-      `${c.name} ${c.category} ${c.slug} ${c.description}`.toLowerCase().includes(q)
+      `${c.name} ${c.category} ${c.slug} ${c.description}`
+        .toLowerCase()
+        .includes(q)
     );
   }, [query]);
 
@@ -50,7 +62,9 @@ export function SearchCommand() {
   const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "ArrowDown") {
       e.preventDefault();
-      setActiveIndex((prev) => (matches.length ? (prev + 1) % matches.length : 0));
+      setActiveIndex((prev) =>
+        matches.length ? (prev + 1) % matches.length : 0
+      );
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
       setActiveIndex((prev) =>
@@ -69,14 +83,14 @@ export function SearchCommand() {
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Search components"
-        className="inline-flex h-9 items-center gap-2 rounded-lg border border-border bg-surface px-2.5 text-sm text-fg-muted transition-colors hover:border-border-strong hover:text-fg sm:w-52 sm:justify-between md:w-60"
+        className="inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border border-border bg-surface px-3 text-sm text-fg-muted transition-colors duration-200 hover:border-border-strong hover:text-fg sm:w-64 sm:justify-between"
       >
-        <span className="inline-flex items-center gap-2">
+        <span className="inline-flex items-center gap-2 whitespace-nowrap">
           <Search className="h-4 w-4 shrink-0" aria-hidden />
           <span className="hidden sm:inline">Search components...</span>
         </span>
-        <kbd className="hidden rounded border border-border bg-surface-subtle px-1.5 py-0.5 font-mono text-[11px] text-fg-muted sm:inline">
-          ⌘K
+        <kbd className="hidden shrink-0 whitespace-nowrap rounded border border-border bg-surface-subtle px-1.5 py-0.5 font-mono text-[11px] text-fg-muted sm:inline">
+          {shortcutLabel}
         </kbd>
       </button>
 
@@ -89,6 +103,7 @@ export function SearchCommand() {
           onClick={() => setOpen(false)}
         >
           <div
+            ref={dialogRef}
             className="w-full max-w-lg overflow-hidden rounded-2xl border border-border bg-surface shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
@@ -122,7 +137,11 @@ export function SearchCommand() {
                   No components match &ldquo;{query}&rdquo;.
                 </p>
               ) : (
-                <ul role="listbox" aria-label="Component results" className="space-y-0.5">
+                <ul
+                  role="listbox"
+                  aria-label="Component results"
+                  className="space-y-0.5"
+                >
                   {matches.map((item, idx) => {
                     const isActive = idx === activeIndex;
                     return (
@@ -140,7 +159,9 @@ export function SearchCommand() {
                           }`}
                         >
                           <div className="min-w-0">
-                            <p className="truncate text-sm font-semibold">{item.name}</p>
+                            <p className="truncate text-sm font-semibold">
+                              {item.name}
+                            </p>
                             <p className="truncate text-xs capitalize text-fg-muted">
                               {item.category}
                             </p>

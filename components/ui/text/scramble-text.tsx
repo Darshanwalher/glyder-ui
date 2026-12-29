@@ -67,7 +67,7 @@ export function ScrambleText({
       onPointerEnter={runScramble}
       onFocus={runScramble}
       aria-label={text}
-      className={`cursor-pointer select-none font-mono text-2xl font-bold tracking-tight text-fg transition-colors hover:text-accent sm:text-3xl ${className}`}
+      className={`cursor-pointer select-none font-mono text-2xl font-bold tracking-tight text-zinc-950 transition-colors hover:text-[#2b3bd6] dark:text-zinc-50 dark:hover:text-[#8b98ff] sm:text-3xl ${className}`}
     >
       <span aria-hidden>{display}</span>
     </button>

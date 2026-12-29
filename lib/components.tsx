@@ -9,7 +9,6 @@ import { SpotlightCard } from "../components/ui/cards/spotlight-card";
 import { MagneticButton } from "../components/ui/buttons/magnetic-button";
 import { TextReveal } from "../components/ui/text/text-reveal";
 import { Marquee } from "../components/ui/sections/marquee";
-import { SmoothScroll } from "../components/ui/sections/smooth-scroll";
 import { ScrollTextReveal } from "../components/ui/text/scroll-text-reveal";
 import { CursorRevealList } from "../components/ui/cards/cursor-reveal-list";
 import { ParallaxShowcase } from "../components/ui/sections/parallax-showcase";
@@ -25,7 +24,7 @@ export interface PropDoc {
   description: string;
 }
 
-export type AnimationEngine = "Motion" | "GSAP" | "Lenis" | "CSS";
+export type AnimationEngine = "Motion" | "GSAP" | "CSS";
 
 export interface ComponentItem {
   slug: string;
@@ -85,7 +84,14 @@ export const components: ComponentItem[] = [
 export function Demo() {
   return (
     <div className="h-64 overflow-y-auto">
-      <NavbarShrink brand="Motion Kit" links={["Docs", "Pricing", "Blog"]} />
+      <NavbarShrink
+        brand="Glyder UI"
+        links={[
+          { label: "Docs", href: "/docs" },
+          { label: "Pricing", href: "/pricing" },
+          { label: "Blog", href: "/blog" },
+        ]}
+      />
       <p className="h-96 pt-12 text-center">Scroll inside to shrink the bar.</p>
     </div>
   );
@@ -99,9 +105,9 @@ export function Demo() {
       },
       {
         name: "links",
-        type: "string[]",
-        defaultValue: '["Docs", "Pricing", "Blog"]',
-        description: "Navigation link labels rendered on the right.",
+        type: "NavLinkItem[]",
+        defaultValue: '[{ label: "Docs", href: "/docs" }, ...]',
+        description: "Array of link objects with { label, href }.",
       },
     ],
     view: (
@@ -124,14 +130,23 @@ export function Demo() {
     usage: `import { NavbarHighlight } from "@/components/ui/navbar/navbar-highlight";
 
 export function Demo() {
-  return <NavbarHighlight links={["Home", "Work", "About", "Contact"]} />;
+  return (
+    <NavbarHighlight
+      links={[
+        { label: "Home", href: "/" },
+        { label: "Work", href: "/work" },
+        { label: "About", href: "/about" },
+        { label: "Contact", href: "/contact" },
+      ]}
+    />
+  );
 }`,
     props: [
       {
         name: "links",
-        type: "string[]",
-        defaultValue: '["Home", "Work", "About", "Contact"]',
-        description: "Array of link labels inside the pill navigation bar.",
+        type: "HighlightNavLink[]",
+        defaultValue: '[{ label: "Home", href: "/" }, ...]',
+        description: "Array of link objects with { label, href } inside the pill bar.",
       },
     ],
     view: <NavbarHighlight />,
@@ -363,62 +378,6 @@ export function Demo() {
     view: <Marquee items={["React", "Next.js", "Tailwind", "Motion"]} />,
   },
   {
-    slug: "smooth-scroll",
-    name: "Smooth scroll",
-    category: "sections",
-    description:
-      "Inertial smooth scrolling powered by Lenis with a cobalt scroll progress bar and automatic reduced-motion bypass.",
-    engine: "Lenis",
-    motion: false,
-    dependencies: ["lenis"],
-    usage: `import { SmoothScroll } from "@/components/ui/sections/smooth-scroll";
-
-export function Layout({ children }: { children: React.ReactNode }) {
-  return (
-    <SmoothScroll showProgress lerp={0.1}>
-      {children}
-    </SmoothScroll>
-  );
-}`,
-    props: [
-      {
-        name: "children",
-        type: "React.ReactNode",
-        description: "Content wrapped inside the smooth-scrolling container.",
-      },
-      {
-        name: "scoped",
-        type: "boolean",
-        defaultValue: "false",
-        description: "Scopes smooth scroll inside an inner container instead of the window.",
-      },
-      {
-        name: "showProgress",
-        type: "boolean",
-        defaultValue: "true",
-        description: "Displays a thin cobalt progress bar synced to scroll progress.",
-      },
-      {
-        name: "lerp",
-        type: "number",
-        defaultValue: "0.1",
-        description: "Linear interpolation damping factor for wheel smoothing.",
-      },
-    ],
-    view: (
-      <SmoothScroll scoped>
-        <div className="space-y-4 p-5 text-sm text-fg-muted">
-          <p className="font-semibold text-fg">Scroll inside this panel ↓</p>
-          <p>Lenis softens wheel velocity and drives the cobalt progress bar along the top edge.</p>
-          <p>Switch on reduced motion in your OS and scrolling immediately reverts to native behavior.</p>
-          <div className="rounded-xl bg-surface-subtle p-4 text-fg">Section 01 — Inertial feel</div>
-          <div className="rounded-xl bg-surface-subtle p-4 text-fg">Section 02 — Progress synced</div>
-          <div className="rounded-xl bg-surface-subtle p-4 text-fg">Section 03 — Scoped or global</div>
-        </div>
-      </SmoothScroll>
-    ),
-  },
-  {
     slug: "scroll-text-reveal",
     name: "Scroll text reveal",
     category: "text",
@@ -550,11 +509,26 @@ export function Demo() {
     motion: true,
     dependencies: ["motion", "lucide-react"],
     usage: `import { BentoGlowGrid } from "@/components/ui/cards/bento-glow-grid";
+import { Layers, Sparkles } from "lucide-react";
 
 export function Features() {
-  return <BentoGlowGrid />;
+  return (
+    <BentoGlowGrid
+      items={[
+        { id: "a", title: "Composable", description: "Standard Tailwind classes.", badge: "UI", icon: Layers, spanClassName: "sm:col-span-2" },
+        { id: "b", title: "Animated", description: "Spring-driven hover states.", badge: "Motion", icon: Sparkles },
+      ]}
+    />
+  );
 }`,
-    props: [],
+    props: [
+      {
+        name: "items",
+        type: "BentoGlowItem[]",
+        defaultValue: "3 built-in items",
+        description: "Array of tiles with { id, title, description, badge?, icon, spanClassName? }.",
+      },
+    ],
     view: <BentoGlowGrid />,
   },
   {
@@ -601,11 +575,33 @@ export function HeroLabel() {
     motion: true,
     dependencies: ["motion", "lucide-react"],
     usage: `import { FloatingDock } from "@/components/ui/navbar/floating-dock";
+import { Home, Compass, Mail } from "lucide-react";
 
 export function DockBar() {
-  return <FloatingDock />;
+  return (
+    <FloatingDock
+      items={[
+        { label: "Home", href: "/", icon: Home },
+        { label: "Explore", href: "/explore", icon: Compass },
+        { label: "Contact", href: "/contact", icon: Mail },
+      ]}
+    />
+  );
 }`,
-    props: [],
+    props: [
+      {
+        name: "items",
+        type: "DockItem[]",
+        defaultValue: "5 built-in items",
+        description: "Array of dock links with { label, href, icon }.",
+      },
+      {
+        name: "ariaLabel",
+        type: "string",
+        defaultValue: '"Floating dock navigation"',
+        description: "Accessible label for the dock <nav> landmark.",
+      },
+    ],
     view: <FloatingDock />,
   },
 ];

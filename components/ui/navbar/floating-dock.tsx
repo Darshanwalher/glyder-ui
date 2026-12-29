@@ -11,24 +11,27 @@ import {
 } from "motion/react";
 import { Compass, Home, Layers, Mail, Sparkles } from "lucide-react";
 
-const dockItems = [
-  { label: "Home", icon: Home },
-  { label: "Explore", icon: Compass },
-  { label: "Motion", icon: Sparkles },
-  { label: "Layers", icon: Layers },
-  { label: "Contact", icon: Mail },
+export interface DockItem {
+  label: string;
+  href: string;
+  icon: React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
+}
+
+const defaultItems: DockItem[] = [
+  { label: "Home", href: "/", icon: Home },
+  { label: "Explore", href: "/explore", icon: Compass },
+  { label: "Motion", href: "/motion", icon: Sparkles },
+  { label: "Layers", href: "/layers", icon: Layers },
+  { label: "Contact", href: "/contact", icon: Mail },
 ];
 
 function DockIcon({
   mouseX,
   label,
+  href,
   icon: Icon,
-}: {
-  mouseX: MotionValue<number>;
-  label: string;
-  icon: React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
-}) {
-  const ref = useRef<HTMLButtonElement>(null);
+}: DockItem & { mouseX: MotionValue<number> }) {
+  const ref = useRef<HTMLAnchorElement>(null);
   const reduce = useReducedMotion();
 
   const distance = useTransform(mouseX, (val) => {
@@ -45,37 +48,43 @@ function DockIcon({
   const size = useSpring(targetSize, { stiffness: 260, damping: 18, mass: 0.4 });
 
   return (
-    <motion.button
+    <motion.a
       ref={ref}
-      type="button"
+      href={href}
       aria-label={label}
       style={{ width: size, height: size }}
       whileTap={reduce ? undefined : { scale: 0.92 }}
-      className="group relative flex shrink-0 items-center justify-center rounded-xl border border-border bg-surface text-fg-muted shadow-xs transition-colors hover:border-accent-border hover:bg-accent hover:text-white"
+      className="group relative flex shrink-0 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-600 shadow-xs transition-colors hover:border-[#2b3bd6]/40 hover:bg-[#2b3bd6] hover:text-white dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-[#2b3bd6] dark:hover:text-white"
     >
       <Icon className="h-[46%] w-[46%]" aria-hidden />
       <span
         aria-hidden
-        className="pointer-events-none absolute -top-8 rounded-md bg-[#14163a] px-2 py-0.5 text-[11px] font-medium text-white opacity-0 shadow-sm transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+        className="pointer-events-none absolute -top-8 whitespace-nowrap rounded-md bg-[#14163a] px-2 py-0.5 text-[11px] font-medium text-white opacity-0 shadow-sm transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
       >
         {label}
       </span>
-    </motion.button>
+    </motion.a>
   );
 }
 
-export function FloatingDock() {
+export function FloatingDock({
+  items = defaultItems,
+  ariaLabel = "Floating dock navigation",
+}: {
+  items?: DockItem[];
+  ariaLabel?: string;
+}) {
   const mouseX = useMotionValue(Infinity);
 
   return (
     <nav
-      aria-label="Floating dock navigation"
+      aria-label={ariaLabel}
       onMouseMove={(e) => mouseX.set(e.clientX)}
       onMouseLeave={() => mouseX.set(Infinity)}
-      className="inline-flex h-16 items-end gap-2.5 rounded-2xl border border-border bg-surface-subtle/80 px-3 pb-2.5 pt-2 backdrop-blur-md shadow-sm"
+      className="inline-flex h-16 items-end gap-2.5 rounded-2xl border border-zinc-200 bg-zinc-100/80 px-3 pb-2.5 pt-2 shadow-sm backdrop-blur-md dark:border-zinc-800 dark:bg-zinc-900/80"
     >
-      {dockItems.map((item) => (
-        <DockIcon key={item.label} mouseX={mouseX} {...item} />
+      {items.map((item) => (
+        <DockIcon key={`${item.label}-${item.href}`} mouseX={mouseX} {...item} />
       ))}
     </nav>
   );

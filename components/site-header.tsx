@@ -13,8 +13,8 @@ interface SiteHeaderProps {
 
 export function SiteHeader({ onMenuClick, showMenuButton = false }: SiteHeaderProps) {
   return (
-    <header className="sticky top-0 z-40 h-16 border-b border-border bg-bg/85 backdrop-blur-md">
-      <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
+    <header className="sticky top-0 z-40 h-16 border-b border-border bg-bg/90 backdrop-blur-md">
+      <div className="flex h-full w-full items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-3">
           {showMenuButton && (
             <button
@@ -31,14 +31,14 @@ export function SiteHeader({ onMenuClick, showMenuButton = false }: SiteHeaderPr
             className="inline-flex items-center gap-2.5 rounded-lg text-[15px] font-bold tracking-tight text-fg"
           >
             <BrandMark />
-            <span>Motion Kit</span>
+            <span>Glyder UI</span>
           </Link>
           <nav
             aria-label="Primary"
             className="ml-4 hidden items-center gap-1 md:flex"
           >
             <Link
-              href="/components/navbar"
+              href="/components"
               className="rounded-lg px-3 py-1.5 text-sm font-medium text-fg-muted transition-colors hover:bg-surface-subtle hover:text-fg"
             >
               Components

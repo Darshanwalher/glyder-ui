@@ -1,15 +1,14 @@
 {
-  "name": "motion-kit",
+  "name": "glyder-ui",
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "shadcn build && next build",
+    "build": "node scripts/sync-registry.mjs && shadcn build && next build",
     "start": "next start"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
     "gsap": "^3.15.1",
-    "lenis": "^1.3.32",
     "lucide-react": "^1.96.0",
     "motion": "^12",
     "next": "^16",

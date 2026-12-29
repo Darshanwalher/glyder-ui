@@ -26,7 +26,7 @@ export function ComponentWorkbench({
   return (
     <section
       aria-label="Component preview and source code"
-      className="min-w-0 overflow-hidden rounded-2xl border border-border bg-surface shadow-xs"
+      className="min-w-0 overflow-hidden rounded-xl border border-border bg-surface transition-colors duration-200"
     >
       {/* Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-surface-subtle/60 px-3 py-2">
@@ -116,7 +116,7 @@ export function ComponentWorkbench({
           id="panel-preview"
           role="tabpanel"
           aria-labelledby="tab-preview"
-          className="flex min-h-[280px] items-center justify-center overflow-x-auto p-4 sm:min-h-[320px] sm:p-8"
+          className="relative flex min-h-[280px] items-center justify-center overflow-hidden overscroll-contain p-4 sm:min-h-[320px] sm:p-8"
           style={{
             backgroundImage:
               "radial-gradient(color-mix(in srgb, var(--border-strong) 50%, transparent) 1px, transparent 1px)",
@@ -125,7 +125,7 @@ export function ComponentWorkbench({
         >
           <div
             key={replayKey}
-            className={`flex min-w-0 items-center justify-center transition-all duration-200 ${
+            className={`relative flex min-w-0 items-center justify-center overflow-hidden transition-all duration-200 ${
               viewport === "mobile"
                 ? "w-[340px] max-w-full rounded-2xl border border-border-strong bg-surface p-5 shadow-md"
                 : "w-full"

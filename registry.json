@@ -1,6 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "motion-kit",
+  "name": "glyder-ui",
   "homepage": "http://localhost:3000",
   "items": [
     {
@@ -10,7 +10,8 @@
       "files": [
         {
           "path": "components/ui/navbar/navbar-shrink.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/ui/navbar/navbar-shrink.tsx"
         }
       ],
       "dependencies": [
@@ -24,7 +25,8 @@
       "files": [
         {
           "path": "components/ui/navbar/navbar-highlight.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/ui/navbar/navbar-highlight.tsx"
         }
       ],
       "dependencies": [
@@ -38,7 +40,8 @@
       "files": [
         {
           "path": "components/ui/footer/footer-wordmark.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/ui/footer/footer-wordmark.tsx"
         }
       ],
       "dependencies": [
@@ -52,7 +55,8 @@
       "files": [
         {
           "path": "components/ui/footer/footer-curtain.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/ui/footer/footer-curtain.tsx"
         }
       ]
     },
@@ -63,7 +67,8 @@
       "files": [
         {
           "path": "components/ui/cards/card-tilt.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/ui/cards/card-tilt.tsx"
         }
       ],
       "dependencies": [
@@ -77,7 +82,8 @@
       "files": [
         {
           "path": "components/ui/cards/card-stack.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/ui/cards/card-stack.tsx"
         }
       ],
       "dependencies": [
@@ -91,7 +97,8 @@
       "files": [
         {
           "path": "components/ui/cards/spotlight-card.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/ui/cards/spotlight-card.tsx"
         }
       ],
       "dependencies": [
@@ -105,7 +112,8 @@
       "files": [
         {
           "path": "components/ui/buttons/magnetic-button.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/ui/buttons/magnetic-button.tsx"
         }
       ],
       "dependencies": [
@@ -119,7 +127,8 @@
       "files": [
         {
           "path": "components/ui/text/text-reveal.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/ui/text/text-reveal.tsx"
         }
       ],
       "dependencies": [
@@ -133,7 +142,8 @@
       "files": [
         {
           "path": "components/ui/sections/marquee.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/ui/sections/marquee.tsx"
         }
       ],
       "css": {
@@ -141,22 +151,13 @@
           "to": {
             "transform": "translateX(-50%)"
           }
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          ".marquee-track": {
+            "animation": "none !important"
+          }
         }
       }
-    },
-    {
-      "name": "smooth-scroll",
-      "type": "registry:ui",
-      "title": "Smooth scroll",
-      "files": [
-        {
-          "path": "components/ui/sections/smooth-scroll.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "dependencies": [
-        "lenis"
-      ]
     },
     {
       "name": "scroll-text-reveal",
@@ -165,7 +166,8 @@
       "files": [
         {
           "path": "components/ui/text/scroll-text-reveal.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/ui/text/scroll-text-reveal.tsx"
         }
       ],
       "dependencies": [
@@ -180,7 +182,8 @@
       "files": [
         {
           "path": "components/ui/cards/cursor-reveal-list.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/ui/cards/cursor-reveal-list.tsx"
         }
       ],
       "dependencies": [
@@ -195,7 +198,8 @@
       "files": [
         {
           "path": "components/ui/sections/parallax-showcase.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/ui/sections/parallax-showcase.tsx"
         }
       ],
       "dependencies": [
@@ -210,7 +214,8 @@
       "files": [
         {
           "path": "components/ui/buttons/shimmer-button.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/ui/buttons/shimmer-button.tsx"
         }
       ],
       "dependencies": [
@@ -225,7 +230,8 @@
       "files": [
         {
           "path": "components/ui/cards/bento-glow-grid.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/ui/cards/bento-glow-grid.tsx"
         }
       ],
       "dependencies": [
@@ -240,7 +246,8 @@
       "files": [
         {
           "path": "components/ui/text/scramble-text.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/ui/text/scramble-text.tsx"
         }
       ]
     },
@@ -251,7 +258,8 @@
       "files": [
         {
           "path": "components/ui/navbar/floating-dock.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/ui/navbar/floating-dock.tsx"
         }
       ],
       "dependencies": [
