@@ -20,6 +20,13 @@ import { LiquidButton } from "../components/ui/buttons/liquid-button";
 import { CornerButton } from "../components/ui/buttons/corner-button";
 import { LiquidMetalButton } from "../components/ui/buttons/liquid-metal-button";
 import { CreepyButton } from "../components/ui/buttons/creepy-button";
+import { NotchBar } from "../components/ui/navbar/notch-bar";
+import { MegaNav } from "../components/ui/navbar/mega-nav";
+import { MorphSidebarDemo } from "../components/ui/navbar/morph-sidebar";
+import { LayeredTabsDemo } from "../components/ui/navbar/layered-tabs";
+import { ShutterNav } from "../components/ui/navbar/shutter-nav";
+import { OrbitIsland } from "../components/ui/navbar/orbit-island";
+import { CommandBarNav } from "../components/ui/navbar/command-bar-nav";
 
 export interface PropDoc {
   name: string;
@@ -809,6 +816,360 @@ export function Demo() {
       },
     ],
     view: <CreepyButton>Hover me</CreepyButton>,
+  },
+  {
+    slug: "notch-bar",
+    name: "Recessed notch",
+    category: "navbar",
+    description:
+      "A 3-slice curved notch navigation bar with hairline SVG rails, centered brand mark, mobile menu drawer, and built-in theme trigger.",
+    engine: "Motion",
+    motion: true,
+    dependencies: ["motion", "@phosphor-icons/react"],
+    usage: `import { NotchBar } from "@/components/ui/navbar/notch-bar";
+
+export function Header() {
+  return <NotchBar fixed ctaLabel="Sign up" ctaHref="/signup" />;
+}`,
+    props: [
+      {
+        name: "logo",
+        type: "React.ReactNode",
+        description: "Optional custom brand mark rendered in the center notch.",
+      },
+      {
+        name: "leftLinks",
+        type: "NotchNavItem[]",
+        defaultValue: "3 built-in links",
+        description: "Links placed left of the center logo.",
+      },
+      {
+        name: "rightLinks",
+        type: "NotchNavItem[]",
+        defaultValue: "2 built-in links",
+        description: "Links placed right of the center logo.",
+      },
+      {
+        name: "fixed",
+        type: "boolean",
+        defaultValue: "false",
+        description: "Pins the bar to the top of the viewport when enabled.",
+      },
+      {
+        name: "isDark",
+        type: "boolean",
+        description: "Optional controlled dark state for the built-in theme button.",
+      },
+      {
+        name: "onThemeToggle",
+        type: "() => void",
+        description: "Optional callback fired when the theme toggle is clicked.",
+      },
+    ],
+    view: (
+      <div className="w-full overflow-hidden rounded-xl border border-zinc-200 bg-white pb-16 dark:border-zinc-800 dark:bg-zinc-950">
+        <NotchBar />
+      </div>
+    ),
+  },
+  {
+    slug: "mega-nav",
+    name: "Cascade mega nav",
+    category: "navbar",
+    description:
+      "An accessible mega-menu navigation bar with hover/click dropdown panels, keyboard Escape support, and an animated mobile accordion drawer.",
+    engine: "CSS",
+    motion: false,
+    dependencies: ["@phosphor-icons/react"],
+    usage: `import { MegaNav } from "@/components/ui/navbar/mega-nav";
+
+export function Header() {
+  return <MegaNav brandName="Acme" ctaLabel="Get Started" />;
+}`,
+    props: [
+      {
+        name: "brandName",
+        type: "string",
+        defaultValue: '"Acme"',
+        description: "Brand text rendered beside the logo mark.",
+      },
+      {
+        name: "features",
+        type: "MegaNavItem[]",
+        defaultValue: "6 built-in items",
+        description: "Two-column feature links inside the Features panel.",
+      },
+      {
+        name: "useCases",
+        type: "MegaNavItem[]",
+        defaultValue: "3 built-in items",
+        description: "Audience items inside the Use Cases panel.",
+      },
+      {
+        name: "resourceGroups",
+        type: "MegaNavResourceGroup[]",
+        defaultValue: "2 link groups",
+        description: "Grouped resource links inside the Resources panel.",
+      },
+      {
+        name: "ctaLabel",
+        type: "string",
+        defaultValue: '"Get Started"',
+        description: "Label for the primary action button.",
+      },
+    ],
+    view: (
+      <div className="min-h-[260px] w-full">
+        <MegaNav brandName="Glyder" />
+      </div>
+    ),
+  },
+  {
+    slug: "morph-sidebar",
+    name: "Morph sidebar",
+    category: "navbar",
+    description:
+      "A collapsible workspace rail that expands smoothly on hover or keyboard focus on desktop and opens a full drawer on mobile.",
+    engine: "Motion",
+    motion: true,
+    dependencies: ["motion", "@phosphor-icons/react"],
+    usage: `import { MorphSidebarDemo } from "@/components/ui/navbar/morph-sidebar";
+
+export function Workspace() {
+  return <MorphSidebarDemo brandName="Glyder Studio" userName="Alex Morgan" userInitials="AM" />;
+}`,
+    props: [
+      {
+        name: "brandName",
+        type: "string",
+        defaultValue: '"Glyder Studio"',
+        description: "Workspace title shown when the sidebar expands.",
+      },
+      {
+        name: "userName",
+        type: "string",
+        defaultValue: '"Alex Morgan"',
+        description: "Display name for the bottom profile link.",
+      },
+      {
+        name: "userInitials",
+        type: "string",
+        defaultValue: '"AM"',
+        description: "Initials rendered inside the monochrome avatar badge.",
+      },
+      {
+        name: "links",
+        type: "RailLinkItem[]",
+        defaultValue: "4 built-in links",
+        description: "Navigation items with { label, href, icon }.",
+      },
+    ],
+    view: <MorphSidebarDemo />,
+  },
+  {
+    slug: "layered-tabs",
+    name: "Layered tabs",
+    category: "navbar",
+    description:
+      "Stacked perspective tabs with a sliding pill indicator that fans layers on hover and lifts the selected panel to the front.",
+    engine: "Motion",
+    motion: true,
+    dependencies: ["motion"],
+    usage: `import { LayeredTabs } from "@/components/ui/navbar/layered-tabs";
+
+export function Demo() {
+  return (
+    <LayeredTabs
+      tabs={[
+        { title: "Product", value: "product", content: <div className="p-6">Product panel</div> },
+        { title: "Services", value: "services", content: <div className="p-6">Services panel</div> },
+      ]}
+    />
+  );
+}`,
+    props: [
+      {
+        name: "tabs",
+        type: "LayeredTabItem[]",
+        description: "Array of tab items with { title, value, content }.",
+      },
+      {
+        name: "containerClassName",
+        type: "string",
+        description: "Extra classes for the tablist container.",
+      },
+      {
+        name: "activeTabClassName",
+        type: "string",
+        description: "Extra classes for the sliding active pill.",
+      },
+      {
+        name: "contentClassName",
+        type: "string",
+        description: "Extra classes for the stacked panel viewport.",
+      },
+    ],
+    view: <LayeredTabsDemo />,
+  },
+  {
+    slug: "shutter-nav",
+    name: "Shutter Nav",
+    category: "navbar",
+    description:
+      "A zero-dependency color-inverting navbar with staggered 5-strip shutter links, a folding monogram on scroll, hide-on-scroll behavior, and a top progress bar.",
+    engine: "CSS",
+    motion: false,
+    dependencies: [],
+    usage: `import { ShutterNav } from "@/components/ui/navbar/shutter-nav";
+
+export function Header() {
+  return (
+    <ShutterNav
+      firstInitial="G"
+      firstRest="LYDER "
+      secondInitial="S"
+      secondRest="TUDIO"
+      links={[
+        { label: "Home", href: "/" },
+        { label: "About", href: "/about" },
+        { label: "Contact", href: "/contact" },
+      ]}
+    />
+  );
+}`,
+    props: [
+      {
+        name: "firstInitial",
+        type: "string",
+        defaultValue: '"G"',
+        description: "First letter retained when the wordmark folds on scroll.",
+      },
+      {
+        name: "firstRest",
+        type: "string",
+        defaultValue: '"LYDER "',
+        description: "Remaining characters of the first word that collapse smoothly.",
+      },
+      {
+        name: "secondInitial",
+        type: "string",
+        defaultValue: '"S"',
+        description: "Second letter retained when the wordmark folds.",
+      },
+      {
+        name: "secondRest",
+        type: "string",
+        defaultValue: '"TUDIO"',
+        description: "Remaining characters of the second word that collapse smoothly.",
+      },
+      {
+        name: "links",
+        type: "ShutterNavLink[]",
+        defaultValue: "3 built-in links",
+        description: "Array of navigation links with { label, href }.",
+      },
+      {
+        name: "scoped",
+        type: "boolean",
+        defaultValue: "false",
+        description: "Runs inside an internal scroll container for contained previews.",
+      },
+    ],
+    view: <ShutterNav scoped />,
+  },
+  {
+    slug: "orbit-island",
+    name: "Orbit Island",
+    category: "navbar",
+    description:
+      "A floating dynamic-island capsule powered by GSAP that smoothly expands from a compact status pill into a staggered navigation hub.",
+    engine: "GSAP",
+    motion: false,
+    dependencies: ["gsap", "@gsap/react", "@phosphor-icons/react"],
+    usage: `import { OrbitIsland } from "@/components/ui/navbar/orbit-island";
+
+export function Header() {
+  return <OrbitIsland brand="Glyder" statusLabel="Available" ctaLabel="Book call" />;
+}`,
+    props: [
+      {
+        name: "brand",
+        type: "string",
+        defaultValue: '"Glyder"',
+        description: "Brand name displayed inside the capsule.",
+      },
+      {
+        name: "statusLabel",
+        type: "string",
+        defaultValue: '"Available"',
+        description: "Compact status badge shown while the island is collapsed.",
+      },
+      {
+        name: "links",
+        type: "OrbitNavLink[]",
+        defaultValue: "4 built-in links",
+        description: "Navigation links revealed when the island expands.",
+      },
+      {
+        name: "ctaLabel",
+        type: "string",
+        defaultValue: '"Book call"',
+        description: "Label for the primary action pill.",
+      },
+      {
+        name: "ctaHref",
+        type: "string",
+        defaultValue: '"#book"',
+        description: "Link target for the primary action pill.",
+      },
+    ],
+    view: <OrbitIsland />,
+  },
+  {
+    slug: "command-bar-nav",
+    name: "Command Bar",
+    category: "navbar",
+    description:
+      "A sleek hairline navigation bar with a GSAP-animated sliding underline and a staggered quick-jump command palette.",
+    engine: "GSAP",
+    motion: false,
+    dependencies: ["gsap", "@gsap/react", "@phosphor-icons/react"],
+    usage: `import { CommandBarNav } from "@/components/ui/navbar/command-bar-nav";
+
+export function Header() {
+  return <CommandBarNav brand="Atelier" ctaLabel="Start free" />;
+}`,
+    props: [
+      {
+        name: "brand",
+        type: "string",
+        defaultValue: '"Atelier"',
+        description: "Brand label displayed beside the geometric mark.",
+      },
+      {
+        name: "links",
+        type: "CommandNavLink[]",
+        defaultValue: "4 built-in links",
+        description: "Centered navigation items with sliding bottom underline.",
+      },
+      {
+        name: "quickActions",
+        type: "{ label: string; category: string; href: string }[]",
+        defaultValue: "4 built-in actions",
+        description: "Searchable items inside the quick-jump command popover.",
+      },
+      {
+        name: "ctaLabel",
+        type: "string",
+        defaultValue: '"Start free"',
+        description: "Label for the right-hand primary action pill.",
+      },
+    ],
+    view: (
+      <div className="min-h-[180px] w-full">
+        <CommandBarNav />
+      </div>
+    ),
   },
 ];
 
