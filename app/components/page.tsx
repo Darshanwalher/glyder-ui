@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { CaretRight } from "@phosphor-icons/react/dist/ssr";
 import { Gallery } from "../../components/gallery";
 import { components, getCategories } from "../../lib/components";
 
@@ -21,7 +21,7 @@ export default function ComponentsIndexPage() {
         <Link href="/" className="hover:text-fg">
           Home
         </Link>
-        <ChevronRight className="h-3.5 w-3.5" aria-hidden />
+        <CaretRight className="h-3.5 w-3.5" aria-hidden />
         <span className="text-fg">Components</span>
       </nav>
 

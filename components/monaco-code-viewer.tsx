@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { FileCode2 } from "lucide-react";
+import { FileCode } from "@phosphor-icons/react";
 import { useTheme } from "./providers";
 import { CopyButton } from "./copy-button";
 
@@ -34,7 +34,7 @@ export function MonacoCodeViewer({
     <div className="flex w-full min-w-0 flex-col overflow-hidden bg-[var(--code-bg)]">
       <div className="flex items-center justify-between gap-3 border-b border-border bg-surface-subtle/70 px-4 py-2.5">
         <div className="flex min-w-0 items-center gap-2">
-          <FileCode2 className="h-4 w-4 shrink-0 text-fg-muted" aria-hidden />
+          <FileCode className="h-4 w-4 shrink-0 text-fg-muted" aria-hidden />
           <span className="truncate font-mono text-xs text-fg-muted">
             {title ?? "Component.tsx"}
           </span>

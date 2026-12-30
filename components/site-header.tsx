@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Menu } from "lucide-react";
+import { List } from "@phosphor-icons/react";
 import { BrandMark } from "./brand-mark";
 import { SearchCommand } from "./search-command";
 import { ThemeToggle } from "./theme-toggle";
@@ -23,7 +23,7 @@ export function SiteHeader({ onMenuClick, showMenuButton = false }: SiteHeaderPr
               aria-label="Open navigation menu"
               className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-surface text-fg-muted transition-colors hover:border-border-strong hover:text-fg lg:hidden"
             >
-              <Menu className="h-4 w-4" aria-hidden />
+              <List className="h-4 w-4" aria-hidden />
             </button>
           )}
           <Link

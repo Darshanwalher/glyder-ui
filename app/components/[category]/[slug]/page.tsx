@@ -2,7 +2,11 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  CaretRight,
+} from "@phosphor-icons/react/dist/ssr";
 import { categoryMeta, components } from "../../../../lib/components";
 import { SITE_URL } from "../../../../lib/site";
 import { ComponentWorkbench } from "../../../../components/component-workbench";
@@ -82,18 +86,18 @@ export default async function ComponentDetailPage({
             <Link href="/" className="transition-colors hover:text-fg">
               Home
             </Link>
-            <ChevronRight className="h-3.5 w-3.5 opacity-60" aria-hidden />
+            <CaretRight className="h-3.5 w-3.5 opacity-60" aria-hidden />
             <Link href="/components" className="transition-colors hover:text-fg">
               Components
             </Link>
-            <ChevronRight className="h-3.5 w-3.5 opacity-60" aria-hidden />
+            <CaretRight className="h-3.5 w-3.5 opacity-60" aria-hidden />
             <Link
               href={`/components/${item.category}`}
               className="capitalize transition-colors hover:text-fg"
             >
               {meta.label}
             </Link>
-            <ChevronRight className="h-3.5 w-3.5 opacity-60" aria-hidden />
+            <CaretRight className="h-3.5 w-3.5 opacity-60" aria-hidden />
             <span className="font-medium text-fg">{item.name}</span>
           </nav>
 

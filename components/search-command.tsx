@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Search, X } from "lucide-react";
+import { ArrowRight, MagnifyingGlass, X } from "@phosphor-icons/react";
 import { components } from "../lib/components";
 import { useFocusTrap } from "./use-focus-trap";
 
@@ -86,7 +86,7 @@ export function SearchCommand() {
         className="inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border border-border bg-surface px-3 text-sm text-fg-muted transition-colors duration-200 hover:border-border-strong hover:text-fg sm:w-64 sm:justify-between"
       >
         <span className="inline-flex items-center gap-2 whitespace-nowrap">
-          <Search className="h-4 w-4 shrink-0" aria-hidden />
+          <MagnifyingGlass className="h-4 w-4 shrink-0" aria-hidden />
           <span className="hidden sm:inline">Search components...</span>
         </span>
         <kbd className="hidden shrink-0 whitespace-nowrap rounded border border-border bg-surface-subtle px-1.5 py-0.5 font-mono text-[11px] text-fg-muted sm:inline">
@@ -108,7 +108,7 @@ export function SearchCommand() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-3 border-b border-border px-4 py-3">
-              <Search className="h-4 w-4 shrink-0 text-fg-muted" aria-hidden />
+              <MagnifyingGlass className="h-4 w-4 shrink-0 text-fg-muted" aria-hidden />
               <input
                 ref={inputRef}
                 value={query}

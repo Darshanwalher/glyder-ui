@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { Layers, Sparkles, Zap } from "lucide-react";
+import { Lightning, Sparkle, Stack } from "@phosphor-icons/react";
 
 export interface BentoGlowItem {
   id: string;
@@ -19,7 +19,7 @@ const defaultItems: BentoGlowItem[] = [
     title: "Spring physics",
     description: "Transform-based motion with calm, damped curves.",
     badge: "Motion",
-    icon: Zap,
+    icon: Lightning,
     spanClassName: "sm:col-span-2",
   },
   {
@@ -27,7 +27,7 @@ const defaultItems: BentoGlowItem[] = [
     title: "Theme ready",
     description: "Standard Tailwind utilities for light and dark mode.",
     badge: "Light / Dark",
-    icon: Layers,
+    icon: Stack,
     spanClassName: "",
   },
   {
@@ -35,7 +35,7 @@ const defaultItems: BentoGlowItem[] = [
     title: "Copy & own",
     description: "Install clean source files directly into your project.",
     badge: "shadcn CLI",
-    icon: Sparkles,
+    icon: Sparkle,
     spanClassName: "sm:col-span-3",
   },
 ];

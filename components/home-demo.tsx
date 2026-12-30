@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { RotateCcw } from "lucide-react";
+import { ArrowCounterClockwise } from "@phosphor-icons/react";
 import { CardTilt } from "./ui/cards/card-tilt";
 import { MagneticButton } from "./ui/buttons/magnetic-button";
 import { NavbarHighlight } from "./ui/navbar/navbar-highlight";
@@ -87,7 +87,7 @@ export function HomeDemo() {
           title="Replay"
           className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-border bg-surface text-fg-muted transition-colors hover:border-border-strong hover:text-fg"
         >
-          <RotateCcw className="h-3.5 w-3.5" aria-hidden />
+          <ArrowCounterClockwise className="h-3.5 w-3.5" aria-hidden />
         </button>
       </div>
 

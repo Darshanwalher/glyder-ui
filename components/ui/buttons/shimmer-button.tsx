@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { Sparkles } from "lucide-react";
+import { Sparkle } from "@phosphor-icons/react";
 
 interface ShimmerButtonProps {
   children: React.ReactNode;
@@ -35,7 +35,7 @@ export function ShimmerButton({
 
       {/* Inner surface */}
       <span className="relative z-10 inline-flex items-center gap-2 rounded-full bg-[#14163a] px-6 py-3 text-sm font-semibold text-white transition-colors group-hover:bg-[#1a1d4d]">
-        <Sparkles className="h-4 w-4 text-[#93a0ff]" aria-hidden />
+        <Sparkle className="h-4 w-4 text-[#93a0ff]" aria-hidden />
         <span>{children}</span>
       </span>
     </motion.button>

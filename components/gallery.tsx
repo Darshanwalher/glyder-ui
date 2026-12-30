@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowUpRight, Search } from "lucide-react";
+import { ArrowUpRight, MagnifyingGlass } from "@phosphor-icons/react";
 import { components } from "../lib/components";
 
 export function Gallery({ category }: { category?: string }) {
@@ -19,7 +19,7 @@ export function Gallery({ category }: { category?: string }) {
     <div>
       {!category && (
         <div className="relative mb-8">
-          <Search
+          <MagnifyingGlass
             className="pointer-events-none absolute left-5 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-muted"
             aria-hidden
           />

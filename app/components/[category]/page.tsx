@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { CaretRight } from "@phosphor-icons/react/dist/ssr";
 import { Gallery } from "../../../components/gallery";
 import { categoryMeta, components } from "../../../lib/components";
 
@@ -40,11 +40,11 @@ export default async function CategoryPage({
         <Link href="/" className="hover:text-fg">
           Home
         </Link>
-        <ChevronRight className="h-3.5 w-3.5" aria-hidden />
+        <CaretRight className="h-3.5 w-3.5" aria-hidden />
         <Link href="/components" className="hover:text-fg">
           Components
         </Link>
-        <ChevronRight className="h-3.5 w-3.5" aria-hidden />
+        <CaretRight className="h-3.5 w-3.5" aria-hidden />
         <span className="capitalize text-fg">{meta.label}</span>
       </nav>
 

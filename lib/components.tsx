@@ -113,6 +113,18 @@ export function Demo() {
         defaultValue: '[{ label: "Docs", href: "/docs" }, ...]',
         description: "Array of link objects with { label, href }.",
       },
+      {
+        name: "ctaLabel",
+        type: "string",
+        defaultValue: '"Get started"',
+        description: "Label for the compact action pill on the right.",
+      },
+      {
+        name: "ctaHref",
+        type: "string",
+        defaultValue: '"/signup"',
+        description: "Link target for the action pill.",
+      },
     ],
     view: (
       <div className="h-72 w-full overflow-y-auto overscroll-contain rounded-xl border border-zinc-200 bg-zinc-50 px-3 dark:border-zinc-800 dark:bg-zinc-900/60">
@@ -478,7 +490,7 @@ export function Section() {
       "A sleek pill button wrapped in a continuously rotating cobalt conic sheen with crisp spring press feedback.",
     engine: "Motion",
     motion: true,
-    dependencies: ["motion", "lucide-react"],
+    dependencies: ["motion", "@phosphor-icons/react"],
     usage: `import { ShimmerButton } from "@/components/ui/buttons/shimmer-button";
 
 export function Demo() {
@@ -511,16 +523,16 @@ export function Demo() {
       "An asymmetric three-tile Bento grid with soft cobalt hover glow, lifted springs, and subtle icon transitions.",
     engine: "Motion",
     motion: true,
-    dependencies: ["motion", "lucide-react"],
+    dependencies: ["motion", "@phosphor-icons/react"],
     usage: `import { BentoGlowGrid } from "@/components/ui/cards/bento-glow-grid";
-import { Layers, Sparkles } from "lucide-react";
+import { Stack, Sparkle } from "@phosphor-icons/react";
 
 export function Features() {
   return (
     <BentoGlowGrid
       items={[
-        { id: "a", title: "Composable", description: "Standard Tailwind classes.", badge: "UI", icon: Layers, spanClassName: "sm:col-span-2" },
-        { id: "b", title: "Animated", description: "Spring-driven hover states.", badge: "Motion", icon: Sparkles },
+        { id: "a", title: "Composable", description: "Standard Tailwind classes.", badge: "UI", icon: Stack, spanClassName: "sm:col-span-2" },
+        { id: "b", title: "Animated", description: "Spring-driven hover states.", badge: "Motion", icon: Sparkle },
       ]}
     />
   );
@@ -577,17 +589,17 @@ export function HeroLabel() {
       "A macOS-inspired magnification dock using Motion spring physics with smooth scaling and hover/focus tooltips.",
     engine: "Motion",
     motion: true,
-    dependencies: ["motion", "lucide-react"],
+    dependencies: ["motion", "@phosphor-icons/react"],
     usage: `import { FloatingDock } from "@/components/ui/navbar/floating-dock";
-import { Home, Compass, Mail } from "lucide-react";
+import { House, Compass, EnvelopeSimple } from "@phosphor-icons/react";
 
 export function DockBar() {
   return (
     <FloatingDock
       items={[
-        { label: "Home", href: "/", icon: Home },
+        { label: "Home", href: "/", icon: House },
         { label: "Explore", href: "/explore", icon: Compass },
-        { label: "Contact", href: "/contact", icon: Mail },
+        { label: "Contact", href: "/contact", icon: EnvelopeSimple },
       ]}
     />
   );

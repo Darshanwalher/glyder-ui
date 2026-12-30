@@ -220,7 +220,7 @@
       ],
       "dependencies": [
         "motion",
-        "lucide-react"
+        "@phosphor-icons/react"
       ]
     },
     {
@@ -236,7 +236,7 @@
       ],
       "dependencies": [
         "motion",
-        "lucide-react"
+        "@phosphor-icons/react"
       ]
     },
     {
@@ -264,7 +264,7 @@
       ],
       "dependencies": [
         "motion",
-        "lucide-react"
+        "@phosphor-icons/react"
       ]
     },
     {

@@ -1,7 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { Code2, Eye, Monitor, RotateCcw, Smartphone } from "lucide-react";
+import {
+  ArrowCounterClockwise,
+  Code,
+  Desktop,
+  DeviceMobile,
+  Eye,
+} from "@phosphor-icons/react";
 
 interface ComponentWorkbenchProps {
   preview: React.ReactNode;
@@ -39,7 +45,7 @@ export function ComponentWorkbench({
           {(
             [
               { id: "preview", label: "Preview", icon: Eye },
-              { id: "code", label: "Code", icon: Code2 },
+              { id: "code", label: "Code", icon: Code },
             ] as const
           ).map(({ id, label, icon: Icon }) => {
             const active = tab === id;
@@ -84,7 +90,7 @@ export function ComponentWorkbench({
                     : "text-fg-muted hover:text-fg"
                 }`}
               >
-                <Monitor className="h-3.5 w-3.5" aria-hidden />
+                <Desktop className="h-3.5 w-3.5" aria-hidden />
               </button>
               <button
                 type="button"
@@ -98,7 +104,7 @@ export function ComponentWorkbench({
                     : "text-fg-muted hover:text-fg"
                 }`}
               >
-                <Smartphone className="h-3.5 w-3.5" aria-hidden />
+                <DeviceMobile className="h-3.5 w-3.5" aria-hidden />
               </button>
             </div>
 
@@ -109,7 +115,7 @@ export function ComponentWorkbench({
               title="Replay"
               className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-border bg-surface px-3 text-xs font-medium text-fg-muted transition-colors hover:border-border-strong hover:text-fg"
             >
-              <RotateCcw className="h-3.5 w-3.5" aria-hidden />
+              <ArrowCounterClockwise className="h-3.5 w-3.5" aria-hidden />
               <span className="hidden sm:inline">Replay</span>
             </button>
           </div>

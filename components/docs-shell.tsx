@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { X } from "lucide-react";
+import { X } from "@phosphor-icons/react";
 import { SiteHeader } from "./site-header";
 import { DocsSidebar } from "./docs-sidebar";
 import { useFocusTrap } from "./use-focus-trap";
