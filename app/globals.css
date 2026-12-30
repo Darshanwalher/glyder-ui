@@ -169,11 +169,7 @@ body {
   }
 }
 
-/* Shiki dual-theme support, shown in grayscale */
-.shiki {
-  filter: grayscale(1);
-}
-
+/* Shiki dual-theme support with full syntax colors */
 .shiki,
 .shiki span {
   background-color: transparent !important;

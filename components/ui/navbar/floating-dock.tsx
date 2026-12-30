@@ -81,7 +81,7 @@ export function FloatingDock({
       aria-label={ariaLabel}
       onMouseMove={(e) => mouseX.set(e.clientX)}
       onMouseLeave={() => mouseX.set(Infinity)}
-      className="inline-flex h-16 items-end gap-2.5 rounded-2xl border border-zinc-200 bg-zinc-100/80 px-3 pb-2.5 pt-2 shadow-sm backdrop-blur-md dark:border-zinc-800 dark:bg-zinc-900/80"
+      className="inline-flex h-[68px] items-end gap-2.5 overflow-visible rounded-2xl border border-zinc-200 bg-zinc-100/80 px-3 pb-2.5 pt-2 shadow-sm backdrop-blur-md dark:border-zinc-800 dark:bg-zinc-900/80"
     >
       {items.map((item) => (
         <DockIcon key={`${item.label}-${item.href}`} mouseX={mouseX} {...item} />

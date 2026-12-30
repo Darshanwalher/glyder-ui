@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Monitor, RotateCcw, Smartphone } from "lucide-react";
+import { Code2, Eye, Monitor, RotateCcw, Smartphone } from "lucide-react";
 
 interface ComponentWorkbenchProps {
   preview: React.ReactNode;
@@ -26,43 +26,49 @@ export function ComponentWorkbench({
   return (
     <section
       aria-label="Component preview and source code"
-      className="min-w-0 overflow-hidden rounded-xl border border-border bg-surface transition-colors duration-200"
+      className="min-w-0 overflow-hidden rounded-2xl border border-border bg-surface shadow-[0_12px_40px_-24px_var(--shadow)] transition-colors duration-200"
     >
       {/* Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-surface-subtle/60 px-3 py-2">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-subtle/60 px-4 py-2.5">
         <div
           role="tablist"
           aria-label="View mode"
           onKeyDown={handleTabKeyDown}
-          className="inline-flex items-center gap-1 rounded-lg bg-surface-subtle p-0.5 ring-1 ring-border"
+          className="inline-flex items-center gap-1 rounded-xl border border-border bg-surface-subtle p-1"
         >
-          {(["preview", "code"] as const).map((mode) => {
-            const active = tab === mode;
+          {(
+            [
+              { id: "preview", label: "Preview", icon: Eye },
+              { id: "code", label: "Code", icon: Code2 },
+            ] as const
+          ).map(({ id, label, icon: Icon }) => {
+            const active = tab === id;
             return (
               <button
-                key={mode}
+                key={id}
                 type="button"
                 role="tab"
-                id={`tab-${mode}`}
+                id={`tab-${id}`}
                 aria-selected={active}
-                aria-controls={`panel-${mode}`}
-                onClick={() => setTab(mode)}
-                className={`rounded-md px-3 py-1 text-xs font-semibold capitalize transition-colors ${
+                aria-controls={`panel-${id}`}
+                onClick={() => setTab(id)}
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all duration-150 ${
                   active
-                    ? "bg-surface text-fg shadow-xs"
+                    ? "bg-surface text-fg shadow-xs ring-1 ring-border"
                     : "text-fg-muted hover:text-fg"
                 }`}
               >
-                {mode}
+                <Icon className="h-3.5 w-3.5" aria-hidden />
+                <span>{label}</span>
               </button>
             );
           })}
         </div>
 
         {tab === "preview" && (
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2">
             <div
-              className="hidden items-center gap-0.5 rounded-lg border border-border bg-surface p-0.5 sm:inline-flex"
+              className="hidden items-center gap-0.5 rounded-xl border border-border bg-surface p-0.5 sm:inline-flex"
               role="group"
               aria-label="Preview width"
             >
@@ -72,7 +78,7 @@ export function ComponentWorkbench({
                 aria-label="Desktop preview width"
                 aria-pressed={viewport === "desktop"}
                 title="Desktop width"
-                className={`inline-flex h-7 w-7 items-center justify-center rounded-md transition-colors ${
+                className={`inline-flex h-8 w-8 items-center justify-center rounded-lg transition-colors ${
                   viewport === "desktop"
                     ? "bg-accent-soft text-accent"
                     : "text-fg-muted hover:text-fg"
@@ -86,7 +92,7 @@ export function ComponentWorkbench({
                 aria-label="Mobile preview width"
                 aria-pressed={viewport === "mobile"}
                 title="Mobile width (375px)"
-                className={`inline-flex h-7 w-7 items-center justify-center rounded-md transition-colors ${
+                className={`inline-flex h-8 w-8 items-center justify-center rounded-lg transition-colors ${
                   viewport === "mobile"
                     ? "bg-accent-soft text-accent"
                     : "text-fg-muted hover:text-fg"
@@ -101,7 +107,7 @@ export function ComponentWorkbench({
               onClick={() => setReplayKey((k) => k + 1)}
               aria-label="Replay component animation"
               title="Replay"
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border bg-surface px-2.5 text-xs font-medium text-fg-muted transition-colors hover:border-border-strong hover:text-fg"
+              className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-border bg-surface px-3 text-xs font-medium text-fg-muted transition-colors hover:border-border-strong hover:text-fg"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden />
               <span className="hidden sm:inline">Replay</span>
@@ -116,19 +122,19 @@ export function ComponentWorkbench({
           id="panel-preview"
           role="tabpanel"
           aria-labelledby="tab-preview"
-          className="relative flex min-h-[280px] items-center justify-center overflow-hidden overscroll-contain p-4 sm:min-h-[320px] sm:p-8"
+          className="relative flex min-h-[420px] items-center justify-center overflow-hidden overscroll-contain p-6 sm:min-h-[480px] sm:p-10"
           style={{
             backgroundImage:
-              "radial-gradient(color-mix(in srgb, var(--border-strong) 50%, transparent) 1px, transparent 1px)",
-            backgroundSize: "18px 18px",
+              "radial-gradient(color-mix(in srgb, var(--border-strong) 55%, transparent) 1px, transparent 1px)",
+            backgroundSize: "20px 20px",
           }}
         >
           <div
             key={replayKey}
-            className={`relative flex min-w-0 items-center justify-center overflow-hidden transition-all duration-200 ${
+            className={`relative flex min-w-0 items-center justify-center transition-all duration-200 ${
               viewport === "mobile"
-                ? "w-[340px] max-w-full rounded-2xl border border-border-strong bg-surface p-5 shadow-md"
-                : "w-full"
+                ? "w-[360px] max-w-full overflow-hidden rounded-2xl border border-border-strong bg-surface p-5 shadow-lg"
+                : "w-full max-w-4xl py-8"
             }`}
           >
             {preview}
@@ -139,7 +145,7 @@ export function ComponentWorkbench({
           id="panel-code"
           role="tabpanel"
           aria-labelledby="tab-code"
-          className="min-w-0 max-h-[520px] overflow-auto"
+          className="min-w-0 overflow-hidden"
         >
           {codeNode}
         </div>

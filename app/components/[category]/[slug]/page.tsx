@@ -7,6 +7,7 @@ import { categoryMeta, components } from "../../../../lib/components";
 import { SITE_URL } from "../../../../lib/site";
 import { ComponentWorkbench } from "../../../../components/component-workbench";
 import { CodeBlock } from "../../../../components/code-block";
+import { MonacoCodeViewer } from "../../../../components/monaco-code-viewer";
 import { InstallTabs } from "../../../../components/install-tabs";
 
 export function generateStaticParams() {
@@ -67,44 +68,65 @@ export default async function ComponentDetailPage({
     { id: "props", label: "Props" },
   ];
 
+  const engineLabel = item.engine ?? (item.motion ? "Motion" : "CSS");
+
   return (
-    <div className="flex min-w-0 gap-10">
-      <article className="min-w-0 flex-1 space-y-10">
+    <div className="flex min-w-0 gap-12">
+      <article className="min-w-0 flex-1 space-y-12 pb-8">
         {/* Header & Breadcrumb */}
-        <header>
+        <header className="space-y-4">
           <nav
             aria-label="Breadcrumb"
-            className="mb-4 flex flex-wrap items-center gap-1.5 text-xs text-fg-muted"
+            className="flex flex-wrap items-center gap-1.5 text-xs text-fg-muted"
           >
-            <Link href="/" className="hover:text-fg">
+            <Link href="/" className="transition-colors hover:text-fg">
               Home
             </Link>
-            <ChevronRight className="h-3.5 w-3.5" aria-hidden />
-            <Link href="/components" className="hover:text-fg">
+            <ChevronRight className="h-3.5 w-3.5 opacity-60" aria-hidden />
+            <Link href="/components" className="transition-colors hover:text-fg">
               Components
             </Link>
-            <ChevronRight className="h-3.5 w-3.5" aria-hidden />
+            <ChevronRight className="h-3.5 w-3.5 opacity-60" aria-hidden />
             <Link
               href={`/components/${item.category}`}
-              className="capitalize hover:text-fg"
+              className="capitalize transition-colors hover:text-fg"
             >
               {meta.label}
             </Link>
-            <ChevronRight className="h-3.5 w-3.5" aria-hidden />
-            <span className="text-fg">{item.name}</span>
+            <ChevronRight className="h-3.5 w-3.5 opacity-60" aria-hidden />
+            <span className="font-medium text-fg">{item.name}</span>
           </nav>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
-              {item.name}
-            </h1>
-            <span className="rounded-full border border-accent-border bg-accent-soft px-2.5 py-0.5 font-mono text-xs font-medium text-accent">
-              {item.engine ?? (item.motion ? "Motion" : "CSS")}
-            </span>
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-6">
+            <div className="min-w-0 max-w-2xl">
+              <div className="flex flex-wrap items-center gap-3">
+                <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-[2.65rem]">
+                  {item.name}
+                </h1>
+                <span className="rounded-full border border-accent-border bg-accent-soft px-3 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wide text-accent">
+                  {engineLabel}
+                </span>
+              </div>
+              <p className="mt-3 text-base leading-relaxed text-fg-muted sm:text-[17px]">
+                {item.description}
+              </p>
+            </div>
+
+            <div className="flex shrink-0 items-center gap-2 text-xs">
+              <a
+                href="#installation"
+                className="rounded-full border border-border bg-surface px-3.5 py-1.5 font-medium text-fg-muted transition-colors hover:border-border-strong hover:text-fg"
+              >
+                Install
+              </a>
+              <a
+                href="#props"
+                className="rounded-full border border-border bg-surface px-3.5 py-1.5 font-medium text-fg-muted transition-colors hover:border-border-strong hover:text-fg"
+              >
+                Props
+              </a>
+            </div>
           </div>
-          <p className="mt-2.5 max-w-2xl text-base leading-relaxed text-fg-muted">
-            {item.description}
-          </p>
         </header>
 
         {/* Preview / Code Workbench */}
@@ -112,54 +134,65 @@ export default async function ComponentDetailPage({
           <ComponentWorkbench
             preview={item.view}
             codeNode={
-              <CodeBlock
+              <MonacoCodeViewer
                 code={code}
-                lang="tsx"
+                language="typescript"
                 title={`components/ui/${item.category}/${item.slug}.tsx`}
-                embedded
+                height="560px"
               />
             }
           />
         </div>
 
-        {/* Installation */}
-        <section
-          id="installation"
-          aria-labelledby="install-heading"
-          className="scroll-mt-24 space-y-3"
-        >
-          <h2 id="install-heading" className="text-xl font-bold tracking-tight">
-            Installation
-          </h2>
-          <InstallTabs shadcnCmd={shadcnCmd} depsCmd={depsCmd} />
-        </section>
+        {/* Installation & Dependencies Grid */}
+        <div className="grid gap-8 lg:grid-cols-12">
+          <section
+            id="installation"
+            aria-labelledby="install-heading"
+            className="scroll-mt-24 space-y-3 lg:col-span-8"
+          >
+            <h2
+              id="install-heading"
+              className="text-xl font-bold tracking-tight"
+            >
+              Installation
+            </h2>
+            <p className="text-sm text-fg-muted">
+              Install automatically with the shadcn CLI or copy the component
+              source into your project.
+            </p>
+            <InstallTabs shadcnCmd={shadcnCmd} depsCmd={depsCmd} />
+          </section>
 
-        {/* Dependencies */}
-        <section
-          id="dependencies"
-          aria-labelledby="deps-heading"
-          className="scroll-mt-24 space-y-3"
-        >
-          <h2 id="deps-heading" className="text-xl font-bold tracking-tight">
-            Dependencies
-          </h2>
-          <div className="flex flex-wrap items-center gap-2">
-            {item.dependencies.length > 0 ? (
-              item.dependencies.map((dep) => (
-                <span
-                  key={dep}
-                  className="inline-flex items-center rounded-lg border border-accent-border bg-accent-soft px-3 py-1 font-mono text-xs font-medium text-accent"
-                >
-                  {dep}
+          <section
+            id="dependencies"
+            aria-labelledby="deps-heading"
+            className="scroll-mt-24 space-y-3 lg:col-span-4"
+          >
+            <h2 id="deps-heading" className="text-xl font-bold tracking-tight">
+              Dependencies
+            </h2>
+            <p className="text-sm text-fg-muted">
+              Packages required to run this component.
+            </p>
+            <div className="flex min-h-[76px] flex-wrap content-center items-center gap-2 rounded-xl border border-border bg-surface p-4">
+              {item.dependencies.length > 0 ? (
+                item.dependencies.map((dep) => (
+                  <span
+                    key={dep}
+                    className="inline-flex items-center rounded-lg border border-accent-border bg-accent-soft px-3 py-1.5 font-mono text-xs font-medium text-accent"
+                  >
+                    {dep}
+                  </span>
+                ))
+              ) : (
+                <span className="inline-flex items-center rounded-lg border border-border bg-surface-subtle px-3 py-1.5 text-xs font-medium text-fg-muted">
+                  None — zero dependencies
                 </span>
-              ))
-            ) : (
-              <span className="inline-flex items-center rounded-lg border border-border bg-surface-subtle px-3 py-1 text-xs font-medium text-fg-muted">
-                None — pure React & CSS
-              </span>
-            )}
-          </div>
-        </section>
+              )}
+            </div>
+          </section>
+        </div>
 
         {/* Optional CSS Note */}
         {item.cssNote && (
@@ -188,7 +221,7 @@ export default async function ComponentDetailPage({
           <h2 id="usage-heading" className="text-xl font-bold tracking-tight">
             Usage
           </h2>
-          <CodeBlock code={item.usage} lang="tsx" title="Example" />
+          <CodeBlock code={item.usage} lang="tsx" title="Example.tsx" />
         </section>
 
         {/* Props Table */}
@@ -201,34 +234,39 @@ export default async function ComponentDetailPage({
             Props
           </h2>
           {item.props.length === 0 ? (
-            <p className="rounded-xl border border-dashed border-border bg-surface p-4 text-sm text-fg-muted">
+            <p className="rounded-xl border border-dashed border-border bg-surface p-5 text-sm text-fg-muted">
               This component takes no required props — drop it straight into your
               layout.
             </p>
           ) : (
             <div className="overflow-x-auto rounded-xl border border-border bg-surface">
-              <table className="w-full min-w-[520px] border-collapse text-left text-sm">
+              <table className="w-full min-w-[560px] border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-border bg-surface-subtle/60 text-xs font-semibold uppercase tracking-wider text-fg-muted">
-                    <th className="px-4 py-3">Prop</th>
-                    <th className="px-4 py-3">Type</th>
-                    <th className="px-4 py-3">Default</th>
-                    <th className="px-4 py-3">Description</th>
+                  <tr className="border-b border-border bg-surface-subtle/70 text-[11px] font-semibold uppercase tracking-wider text-fg-muted">
+                    <th className="px-5 py-3.5">Prop</th>
+                    <th className="px-5 py-3.5">Type</th>
+                    <th className="px-5 py-3.5">Default</th>
+                    <th className="px-5 py-3.5">Description</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border">
                   {item.props.map((prop) => (
-                    <tr key={prop.name} className="align-top">
-                      <td className="whitespace-nowrap px-4 py-3 font-mono text-xs font-semibold text-accent">
+                    <tr
+                      key={prop.name}
+                      className="align-top transition-colors hover:bg-surface-subtle/40"
+                    >
+                      <td className="whitespace-nowrap px-5 py-3.5 font-mono text-xs font-semibold text-fg">
                         {prop.name}
                       </td>
-                      <td className="whitespace-nowrap px-4 py-3 font-mono text-xs text-fg">
-                        {prop.type}
+                      <td className="whitespace-nowrap px-5 py-3.5 font-mono text-xs text-fg-muted">
+                        <span className="rounded-md border border-border bg-surface-subtle px-2 py-0.5">
+                          {prop.type}
+                        </span>
                       </td>
-                      <td className="whitespace-nowrap px-4 py-3 font-mono text-xs text-fg-muted">
+                      <td className="whitespace-nowrap px-5 py-3.5 font-mono text-xs text-fg-muted">
                         {prop.defaultValue ?? "—"}
                       </td>
-                      <td className="px-4 py-3 text-sm leading-relaxed text-fg-muted">
+                      <td className="px-5 py-3.5 text-sm leading-relaxed text-fg-muted">
                         {prop.description}
                       </td>
                     </tr>
@@ -242,22 +280,22 @@ export default async function ComponentDetailPage({
         {/* Previous / Next Navigation */}
         <nav
           aria-label="Previous and next components"
-          className="grid gap-3 border-t border-border pt-8 sm:grid-cols-2"
+          className="grid gap-4 border-t border-border pt-8 sm:grid-cols-2"
         >
           {prevItem ? (
             <Link
               href={`/components/${prevItem.category}/${prevItem.slug}`}
-              className="group flex items-center gap-3 rounded-xl border border-border bg-surface p-4 transition-colors hover:border-accent-border"
+              className="group flex items-center gap-3.5 rounded-2xl border border-border bg-surface p-5 transition-all duration-200 hover:border-accent-border hover:shadow-[0_12px_30px_-20px_var(--shadow)]"
             >
               <ArrowLeft
-                className="h-4 w-4 shrink-0 text-fg-muted transition-transform group-hover:-translate-x-0.5 group-hover:text-accent"
+                className="h-4 w-4 shrink-0 text-fg-muted transition-transform duration-200 group-hover:-translate-x-1 group-hover:text-fg"
                 aria-hidden
               />
               <div className="min-w-0">
                 <p className="text-[11px] font-medium uppercase tracking-wider text-fg-muted">
-                  Previous
+                  Previous · {prevItem.category}
                 </p>
-                <p className="truncate text-sm font-bold text-fg group-hover:text-accent">
+                <p className="mt-0.5 truncate text-sm font-bold text-fg">
                   {prevItem.name}
                 </p>
               </div>
@@ -269,18 +307,18 @@ export default async function ComponentDetailPage({
           {nextItem ? (
             <Link
               href={`/components/${nextItem.category}/${nextItem.slug}`}
-              className="group flex items-center justify-end gap-3 rounded-xl border border-border bg-surface p-4 text-right transition-colors hover:border-accent-border"
+              className="group flex items-center justify-end gap-3.5 rounded-2xl border border-border bg-surface p-5 text-right transition-all duration-200 hover:border-accent-border hover:shadow-[0_12px_30px_-20px_var(--shadow)]"
             >
               <div className="min-w-0">
                 <p className="text-[11px] font-medium uppercase tracking-wider text-fg-muted">
-                  Next
+                  Next · {nextItem.category}
                 </p>
-                <p className="truncate text-sm font-bold text-fg group-hover:text-accent">
+                <p className="mt-0.5 truncate text-sm font-bold text-fg">
                   {nextItem.name}
                 </p>
               </div>
               <ArrowRight
-                className="h-4 w-4 shrink-0 text-fg-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent"
+                className="h-4 w-4 shrink-0 text-fg-muted transition-transform duration-200 group-hover:translate-x-1 group-hover:text-fg"
                 aria-hidden
               />
             </Link>
@@ -293,15 +331,15 @@ export default async function ComponentDetailPage({
       {/* On this page TOC (wide screens) */}
       <aside className="hidden w-44 shrink-0 xl:block">
         <div className="sticky top-24">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-fg-muted">
+          <p className="mb-3 text-[11px] font-semibold uppercase tracking-wider text-fg-muted">
             On this page
           </p>
-          <ul className="space-y-1.5 border-l border-border pl-3">
+          <ul className="space-y-1 border-l border-border pl-3.5">
             {tocLinks.map((link) => (
               <li key={link.id}>
                 <a
                   href={`#${link.id}`}
-                  className="block py-0.5 text-sm text-fg-muted transition-colors hover:text-accent"
+                  className="block rounded-md py-1 text-[13px] text-fg-muted transition-colors hover:text-fg"
                 >
                   {link.label}
                 </a>

@@ -115,9 +115,9 @@ export function Demo() {
       },
     ],
     view: (
-      <div className="h-44 w-full overflow-y-auto rounded-lg border border-border bg-surface-subtle/50 px-2">
+      <div className="h-72 w-full overflow-y-auto overscroll-contain rounded-xl border border-zinc-200 bg-zinc-50 px-3 dark:border-zinc-800 dark:bg-zinc-900/60">
         <NavbarShrink />
-        <p className="h-96 pt-12 text-center text-sm text-fg-muted">
+        <p className="h-[460px] pt-16 text-center text-sm text-zinc-500 dark:text-zinc-400">
           Scroll inside this box
         </p>
       </div>
