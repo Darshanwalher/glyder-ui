@@ -320,6 +320,114 @@
       "dependencies": [
         "motion"
       ]
+    },
+    {
+      "name": "notch-bar",
+      "type": "registry:ui",
+      "title": "Recessed notch",
+      "files": [
+        {
+          "path": "components/ui/navbar/notch-bar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/navbar/notch-bar.tsx"
+        }
+      ],
+      "dependencies": [
+        "motion",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "mega-nav",
+      "type": "registry:ui",
+      "title": "Cascade mega nav",
+      "files": [
+        {
+          "path": "components/ui/navbar/mega-nav.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/navbar/mega-nav.tsx"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "morph-sidebar",
+      "type": "registry:ui",
+      "title": "Morph sidebar",
+      "files": [
+        {
+          "path": "components/ui/navbar/morph-sidebar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/navbar/morph-sidebar.tsx"
+        }
+      ],
+      "dependencies": [
+        "motion",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "layered-tabs",
+      "type": "registry:ui",
+      "title": "Layered tabs",
+      "files": [
+        {
+          "path": "components/ui/navbar/layered-tabs.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/navbar/layered-tabs.tsx"
+        }
+      ],
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "shutter-nav",
+      "type": "registry:ui",
+      "title": "Shutter Nav",
+      "files": [
+        {
+          "path": "components/ui/navbar/shutter-nav.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/navbar/shutter-nav.tsx"
+        }
+      ]
+    },
+    {
+      "name": "orbit-island",
+      "type": "registry:ui",
+      "title": "Orbit Island",
+      "files": [
+        {
+          "path": "components/ui/navbar/orbit-island.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/navbar/orbit-island.tsx"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "command-bar-nav",
+      "type": "registry:ui",
+      "title": "Command Bar",
+      "files": [
+        {
+          "path": "components/ui/navbar/command-bar-nav.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/navbar/command-bar-nav.tsx"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react",
+        "@phosphor-icons/react"
+      ]
     }
   ]
 }
