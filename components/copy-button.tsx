@@ -30,7 +30,7 @@ export function CopyButton({
     "inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors";
   const styles =
     variant === "primary"
-      ? "bg-accent text-white hover:bg-accent-hover"
+      ? "bg-accent text-accent-fg hover:bg-accent-hover"
       : "border border-border bg-surface text-fg-muted hover:border-border-strong hover:text-fg";
 
   return (
@@ -42,7 +42,7 @@ export function CopyButton({
     >
       {copied ? (
         <>
-          <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden />
+          <Check className="h-3.5 w-3.5 text-fg" aria-hidden />
           <span>Copied</span>
         </>
       ) : (

@@ -266,6 +266,60 @@
         "motion",
         "lucide-react"
       ]
+    },
+    {
+      "name": "liquid-button",
+      "type": "registry:ui",
+      "title": "Liquid button",
+      "files": [
+        {
+          "path": "components/ui/buttons/liquid-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/buttons/liquid-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "corner-button",
+      "type": "registry:ui",
+      "title": "Corner button",
+      "files": [
+        {
+          "path": "components/ui/buttons/corner-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/buttons/corner-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "liquid-metal-button",
+      "type": "registry:ui",
+      "title": "Liquid Metal",
+      "files": [
+        {
+          "path": "components/ui/buttons/liquid-metal-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/buttons/liquid-metal-button.tsx"
+        }
+      ],
+      "dependencies": [
+        "@paper-design/shaders-react"
+      ]
+    },
+    {
+      "name": "creepy-button",
+      "type": "registry:ui",
+      "title": "Creepy button",
+      "files": [
+        {
+          "path": "components/ui/buttons/creepy-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/buttons/creepy-button.tsx"
+        }
+      ],
+      "dependencies": [
+        "motion"
+      ]
     }
   ]
 }

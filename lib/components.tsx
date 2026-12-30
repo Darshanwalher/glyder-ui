@@ -16,6 +16,10 @@ import { ShimmerButton } from "../components/ui/buttons/shimmer-button";
 import { BentoGlowGrid } from "../components/ui/cards/bento-glow-grid";
 import { ScrambleText } from "../components/ui/text/scramble-text";
 import { FloatingDock } from "../components/ui/navbar/floating-dock";
+import { LiquidButton } from "../components/ui/buttons/liquid-button";
+import { CornerButton } from "../components/ui/buttons/corner-button";
+import { LiquidMetalButton } from "../components/ui/buttons/liquid-metal-button";
+import { CreepyButton } from "../components/ui/buttons/creepy-button";
 
 export interface PropDoc {
   name: string;
@@ -603,6 +607,196 @@ export function DockBar() {
       },
     ],
     view: <FloatingDock />,
+  },
+  {
+    slug: "liquid-button",
+    name: "Liquid button",
+    category: "buttons",
+    description:
+      "An organic liquid-ink button using SVG turbulence displacement, spring-driven cursor fill, click ripple recoil, and an inverted text clip mask.",
+    engine: "CSS",
+    motion: false,
+    dependencies: [],
+    usage: `import { LiquidButton } from "@/components/ui/buttons/liquid-button";
+
+export function Demo() {
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <LiquidButton>Get started</LiquidButton>
+      <LiquidButton variant="accent">Explore Glyder</LiquidButton>
+    </div>
+  );
+}`,
+    props: [
+      {
+        name: "variant",
+        type: '"default" | "accent" | "dark" | "destructive"',
+        defaultValue: '"default"',
+        description: "Preset color scheme adapting cleanly to light and dark modes.",
+      },
+      {
+        name: "size",
+        type: '"sm" | "default" | "lg"',
+        defaultValue: '"default"',
+        description: "Controls button height, horizontal padding, and font size.",
+      },
+      {
+        name: "fillColor",
+        type: "string",
+        description: "Optional custom CSS color for the liquid ink blob.",
+      },
+      {
+        name: "textColor",
+        type: "string",
+        description: "Optional custom CSS color for the resting label.",
+      },
+      {
+        name: "activeTextColor",
+        type: "string",
+        description: "Optional custom CSS color for the inverted label inside the blob.",
+      },
+      {
+        name: "borderColor",
+        type: "string",
+        description: "Optional custom CSS color for the button border.",
+      },
+      {
+        name: "noiseFrequency",
+        type: "string",
+        defaultValue: '"0.032 0.072"',
+        description: "SVG feTurbulence baseFrequency controlling the organic edge roughness.",
+      },
+    ],
+    view: (
+      <div className="flex flex-wrap items-center justify-center gap-3">
+        <LiquidButton>Get started</LiquidButton>
+        <LiquidButton variant="accent">Hover & click</LiquidButton>
+      </div>
+    ),
+  },
+  {
+    slug: "corner-button",
+    name: "Corner button",
+    category: "buttons",
+    description:
+      "A playful blueprint-inspired button that draws dashed corner guides and anchor dots around itself on hover or focus.",
+    engine: "CSS",
+    motion: false,
+    dependencies: [],
+    usage: `import { CornerButton } from "@/components/ui/buttons/corner-button";
+
+export function Demo() {
+  return <CornerButton>Start designing</CornerButton>;
+}`,
+    props: [
+      {
+        name: "children",
+        type: "React.ReactNode",
+        defaultValue: '"Start designing"',
+        description: "Button label.",
+      },
+      {
+        name: "icon",
+        type: "React.ReactNode",
+        description: "Optional custom icon rendered to the right of the label.",
+      },
+      {
+        name: "showIcon",
+        type: "boolean",
+        defaultValue: "true",
+        description: "Shows or hides the default pencil icon.",
+      },
+      {
+        name: "accentColor",
+        type: "string",
+        defaultValue: '"#2b3bd6"',
+        description: "Background accent color and subtle corner glow tint.",
+      },
+      {
+        name: "wrapperClassName",
+        type: "string",
+        description: "Extra classes applied to the outer guide wrapper.",
+      },
+    ],
+    view: <CornerButton>Start designing</CornerButton>,
+  },
+  {
+    slug: "liquid-metal-button",
+    name: "Liquid Metal",
+    category: "buttons",
+    description:
+      "A chrome-rimmed pill button powered by a WebGL liquid metal shader wrapping a crisp black/white inner surface.",
+    engine: "CSS",
+    motion: false,
+    dependencies: ["@paper-design/shaders-react"],
+    usage: `import { LiquidMetalButton } from "@/components/ui/buttons/liquid-metal-button";
+
+export function Demo() {
+  return <LiquidMetalButton>Get access</LiquidMetalButton>;
+}`,
+    props: [
+      {
+        name: "children",
+        type: "React.ReactNode",
+        description: "Button label.",
+      },
+      {
+        name: "icon",
+        type: "React.ReactNode",
+        description: "Optional icon rendered inside a circular slot on the left.",
+      },
+      {
+        name: "borderWidth",
+        type: "number",
+        defaultValue: "4",
+        description: "Thickness of the animated liquid metal rim in pixels.",
+      },
+      {
+        name: "size",
+        type: '"sm" | "md" | "lg"',
+        defaultValue: '"md"',
+        description: "Controls button padding and typography scale.",
+      },
+      {
+        name: "metalConfig",
+        type: "Omit<LiquidMetalProps, 'className' | 'style'>",
+        description: "Optional shader settings (colorBack, colorTint, speed, repetition, distortion, scale).",
+      },
+    ],
+    view: <LiquidMetalButton>Get access</LiquidMetalButton>,
+  },
+  {
+    slug: "creepy-button",
+    name: "Creepy button",
+    category: "buttons",
+    description:
+      "A mischievous hinged button cover that swings open on hover or focus to reveal blinking eyes that track your cursor.",
+    engine: "Motion",
+    motion: true,
+    dependencies: ["motion"],
+    usage: `import { CreepyButton } from "@/components/ui/buttons/creepy-button";
+
+export function Demo() {
+  return <CreepyButton>Hover me</CreepyButton>;
+}`,
+    props: [
+      {
+        name: "children",
+        type: "React.ReactNode",
+        description: "Label displayed on the hinged button cover.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes for the outer button container.",
+      },
+      {
+        name: "coverClassName",
+        type: "string",
+        description: "Extra classes for the swinging front cover.",
+      },
+    ],
+    view: <CreepyButton>Hover me</CreepyButton>,
   },
 ];
 

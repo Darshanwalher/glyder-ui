@@ -1,7 +1,7 @@
 export function BrandMark() {
   return (
     <span
-      className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-accent text-white"
+      className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-fg"
       aria-hidden
     >
       <svg

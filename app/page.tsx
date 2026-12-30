@@ -93,7 +93,7 @@ export default function Home() {
           <div className="mt-9 flex flex-wrap justify-center gap-3">
             <Link
               href="/components"
-              className="rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_12px_32px_-12px_var(--color-accent)] transition-colors hover:bg-accent-hover"
+              className="rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-accent-fg shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_12px_32px_-12px_var(--shadow)] transition-colors hover:bg-accent-hover"
             >
               Browse components
             </Link>
