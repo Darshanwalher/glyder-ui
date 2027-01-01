@@ -7,7 +7,6 @@ import { CardTilt } from "../components/ui/cards/card-tilt";
 import { CardStack } from "../components/ui/cards/card-stack";
 import { SpotlightCard } from "../components/ui/cards/spotlight-card";
 import { MagneticButton } from "../components/ui/buttons/magnetic-button";
-import { TextReveal } from "../components/ui/text/text-reveal";
 import { Marquee } from "../components/ui/sections/marquee";
 import { ScrollTextReveal } from "../components/ui/text/scroll-text-reveal";
 import { CursorRevealList } from "../components/ui/cards/cursor-reveal-list";
@@ -32,6 +31,11 @@ import { EclipseReveal } from "../components/ui/navbar/eclipse-reveal";
 import { SilkString } from "../components/ui/navbar/silk-string";
 import { VoltWave } from "../components/ui/navbar/volt-wave";
 import { FocusFrame } from "../components/ui/navbar/focus-frame";
+import { SilkRise } from "../components/ui/text/silk-rise";
+import { FocusPull } from "../components/ui/text/focus-pull";
+import { WeightWave } from "../components/ui/text/weight-wave";
+import { DriftGallery } from "../components/ui/sections/drift-gallery";
+import { GlideText } from "../components/ui/text/glide-text";
 
 export interface PropDoc {
   name: string;
@@ -343,28 +347,6 @@ export function Demo() {
       },
     ],
     view: <MagneticButton>Hover me</MagneticButton>,
-  },
-  {
-    slug: "text-reveal",
-    name: "Text reveal",
-    category: "text",
-    description:
-      "Splits a headline into words and rises each word sequentially through an overflow mask when scrolled into view.",
-    motion: true,
-    dependencies: ["motion"],
-    usage: `import { TextReveal } from "@/components/ui/text/text-reveal";
-
-export function Demo() {
-  return <TextReveal text="Words rise into place" />;
-}`,
-    props: [
-      {
-        name: "text",
-        type: "string",
-        description: "Sentence or heading split by spaces and revealed word by word.",
-      },
-    ],
-    view: <TextReveal text="Words rise into place" />,
   },
   {
     slug: "marquee",
@@ -1337,6 +1319,155 @@ export function Header() {
       },
     ],
     view: <FocusFrame />,
+  },
+  {
+    slug: "silk-rise",
+    name: "SilkRise",
+    category: "text",
+    description:
+      "Uses GSAP SplitText line masking so each word glides upward with a gentle tilt when scrolled into view.",
+    engine: "GSAP",
+    motion: false,
+    dependencies: ["gsap", "@gsap/react"],
+    usage: `import { SilkRise } from "@/components/ui/text/silk-rise";
+
+export function HeroText() {
+  return <SilkRise text="Words rise softly through masked lines." />;
+}`,
+    props: [
+      {
+        name: "text",
+        type: "string",
+        description: "Copy split into masked lines and animated word by word.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Optional extra Tailwind classes for sizing or color.",
+      },
+    ],
+    view: <SilkRise text="Words rise softly through masked lines." className="text-center" />,
+  },
+  {
+    slug: "focus-pull",
+    name: "Focus Pull",
+    category: "text",
+    description:
+      "Characters pull from soft blur and scale into crisp focus in a randomized stagger using GSAP SplitText.",
+    engine: "GSAP",
+    motion: false,
+    dependencies: ["gsap", "@gsap/react"],
+    usage: `import { FocusPull } from "@/components/ui/text/focus-pull";
+
+export function Headline() {
+  return <FocusPull text="Clarity comes into focus" />;
+}`,
+    props: [
+      {
+        name: "text",
+        type: "string",
+        description: "Headline split into characters for the lens-focus reveal.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Optional extra Tailwind classes for sizing or color.",
+      },
+    ],
+    view: <FocusPull text="Clarity comes into focus" className="text-center" />,
+  },
+  {
+    slug: "weight-wave",
+    name: "Weight Wave",
+    category: "text",
+    description:
+      "Interactive variable-font headline where nearby characters swell in weight and lift smoothly toward the pointer via GSAP.",
+    engine: "GSAP",
+    motion: false,
+    dependencies: ["gsap", "@gsap/react"],
+    usage: `import { WeightWave } from "@/components/ui/text/weight-wave";
+
+export function Banner() {
+  return <WeightWave text="Hover across me" />;
+}`,
+    props: [
+      {
+        name: "text",
+        type: "string",
+        description: "Phrase rendered as pointer-reactive variable-weight letters.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Optional extra Tailwind classes for sizing or color.",
+      },
+    ],
+    view: <WeightWave text="Hover across me" className="text-center" />,
+  },
+  {
+    slug: "drift-gallery",
+    name: "Drift Gallery",
+    category: "sections",
+    description:
+      "A horizontal scroll gallery powered by GSAP ScrollTrigger where scrolling down glides 3D-tilting cards sideways with a synced progress bar.",
+    engine: "GSAP",
+    motion: false,
+    dependencies: ["gsap", "@gsap/react"],
+    usage: `import { DriftGallery } from "@/components/ui/sections/drift-gallery";
+
+export function Showcase() {
+  return <DriftGallery />;
+}`,
+    props: [
+      {
+        name: "items",
+        type: "DriftItem[]",
+        defaultValue: "5 built-in items",
+        description: "Gallery cards with { title, note, href, art } where art is any CSS background.",
+      },
+      {
+        name: "scoped",
+        type: "boolean",
+        defaultValue: "false",
+        description: "Runs inside an internal scroll box for contained previews.",
+      },
+    ],
+    view: <DriftGallery scoped />,
+  },
+  {
+    slug: "glide-text",
+    name: "Glide text",
+    category: "text",
+    description:
+      "Vertical scrolling drives an oversized headline horizontally with GSAP containerAnimation as each word glides, un-skews, and sharpens into place.",
+    engine: "GSAP",
+    motion: false,
+    dependencies: ["gsap", "@gsap/react"],
+    usage: `import { GlideText } from "@/components/ui/text/glide-text";
+
+export function Section() {
+  return <GlideText text="Design that moves with you, one word at a time" />;
+}`,
+    props: [
+      {
+        name: "text",
+        type: "string",
+        defaultValue: '"Design that moves with you, one word at a time"',
+        description: "Oversized sentence carried sideways as you scroll down.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Optional extra Tailwind classes for sizing or color.",
+      },
+      {
+        name: "scoped",
+        type: "boolean",
+        defaultValue: "false",
+        description: "Runs inside an internal scroll box for contained previews.",
+      },
+    ],
+    view: <GlideText scoped />,
   },
 ];
 

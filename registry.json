@@ -121,21 +121,6 @@
       ]
     },
     {
-      "name": "text-reveal",
-      "type": "registry:ui",
-      "title": "Text reveal",
-      "files": [
-        {
-          "path": "components/ui/text/text-reveal.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/text/text-reveal.tsx"
-        }
-      ],
-      "dependencies": [
-        "motion"
-      ]
-    },
-    {
       "name": "marquee",
       "type": "registry:ui",
       "title": "Marquee",
@@ -504,6 +489,86 @@
       ],
       "dependencies": [
         "gsap"
+      ]
+    },
+    {
+      "name": "silk-rise",
+      "type": "registry:ui",
+      "title": "SilkRise",
+      "files": [
+        {
+          "path": "components/ui/text/silk-rise.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/text/silk-rise.tsx"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "focus-pull",
+      "type": "registry:ui",
+      "title": "Focus Pull",
+      "files": [
+        {
+          "path": "components/ui/text/focus-pull.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/text/focus-pull.tsx"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "weight-wave",
+      "type": "registry:ui",
+      "title": "Weight Wave",
+      "files": [
+        {
+          "path": "components/ui/text/weight-wave.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/text/weight-wave.tsx"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "drift-gallery",
+      "type": "registry:ui",
+      "title": "Drift Gallery",
+      "files": [
+        {
+          "path": "components/ui/sections/drift-gallery.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/sections/drift-gallery.tsx"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "glide-text",
+      "type": "registry:ui",
+      "title": "Glide text",
+      "files": [
+        {
+          "path": "components/ui/text/glide-text.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/text/glide-text.tsx"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
       ]
     }
   ]

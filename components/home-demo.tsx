@@ -5,7 +5,7 @@ import { ArrowCounterClockwise } from "@phosphor-icons/react";
 import { CardTilt } from "./ui/cards/card-tilt";
 import { MagneticButton } from "./ui/buttons/magnetic-button";
 import { NavbarHighlight } from "./ui/navbar/navbar-highlight";
-import { TextReveal } from "./ui/text/text-reveal";
+import { SilkRise } from "./ui/text/silk-rise";
 
 const demos = [
   {
@@ -39,7 +39,7 @@ const demos = [
     id: "reveal",
     label: "Reveal",
     hint: "Press replay to run the stagger again",
-    render: () => <TextReveal text="Words rise into place" />,
+    render: () => <SilkRise text="Words rise into place" className="text-center text-3xl" />,
   },
 ] as const;
 
