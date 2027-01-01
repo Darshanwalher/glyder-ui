@@ -27,6 +27,11 @@ import { LayeredTabsDemo } from "../components/ui/navbar/layered-tabs";
 import { ShutterNav } from "../components/ui/navbar/shutter-nav";
 import { OrbitIsland } from "../components/ui/navbar/orbit-island";
 import { CommandBarNav } from "../components/ui/navbar/command-bar-nav";
+import { AuroraGlide } from "../components/ui/navbar/aurora-glide";
+import { EclipseReveal } from "../components/ui/navbar/eclipse-reveal";
+import { SilkString } from "../components/ui/navbar/silk-string";
+import { VoltWave } from "../components/ui/navbar/volt-wave";
+import { FocusFrame } from "../components/ui/navbar/focus-frame";
 
 export interface PropDoc {
   name: string;
@@ -1170,6 +1175,168 @@ export function Header() {
         <CommandBarNav />
       </div>
     ),
+  },
+  {
+    slug: "aurora-glide",
+    name: "Aurora Glide",
+    category: "navbar",
+    description:
+      "A frosted glass navigation pill with an elastic stretching GSAP indicator, dual-line kinetic link roll, cursor-tracking spotlight glow, and magnetic CTA.",
+    engine: "GSAP",
+    motion: false,
+    dependencies: ["gsap", "@gsap/react"],
+    usage: `import { AuroraGlide } from "@/components/ui/navbar/aurora-glide";
+
+export function Header() {
+  return <AuroraGlide brand="Aurora" ctaLabel="Get started" />;
+}`,
+    props: [
+      {
+        name: "brand",
+        type: "string",
+        defaultValue: '"Aurora"',
+        description: "Brand text rendered beside the conic emblem.",
+      },
+      {
+        name: "links",
+        type: "AuroraLink[]",
+        defaultValue: "4 built-in links",
+        description: "Array of navigation links with { label, href }.",
+      },
+      {
+        name: "ctaLabel",
+        type: "string",
+        defaultValue: '"Get started"',
+        description: "Label for the magnetic cobalt action pill.",
+      },
+      {
+        name: "ctaHref",
+        type: "string",
+        defaultValue: '"#start"',
+        description: "Link target for the primary action pill.",
+      },
+    ],
+    view: <AuroraGlide />,
+  },
+  {
+    slug: "eclipse-reveal",
+    name: "Eclipse Reveal",
+    category: "navbar",
+    description:
+      "A dramatic expandable menu bar driven by a reversible GSAP timeline with masked headline reveals, morphing toggle lines, and a clip-path art preview pane.",
+    engine: "GSAP",
+    motion: false,
+    dependencies: ["gsap", "@gsap/react"],
+    usage: `import { EclipseReveal } from "@/components/ui/navbar/eclipse-reveal";
+
+export function Header() {
+  return <EclipseReveal brand="Maison" />;
+}`,
+    props: [
+      {
+        name: "brand",
+        type: "string",
+        defaultValue: '"Maison"',
+        description: "Brand wordmark shown on the left side of the bar.",
+      },
+      {
+        name: "links",
+        type: "EclipseLink[]",
+        defaultValue: "4 built-in links",
+        description: "Menu items with { label, href, note, art } where art is any CSS background.",
+      },
+    ],
+    view: <EclipseReveal />,
+  },
+  {
+    slug: "silk-string",
+    name: "Silk String",
+    category: "navbar",
+    description:
+      "Each navigation link rests on a delicate SVG string that bends smoothly toward the cursor and snaps back with GSAP elastic physics.",
+    engine: "GSAP",
+    motion: false,
+    dependencies: ["gsap"],
+    usage: `import { SilkString } from "@/components/ui/navbar/silk-string";
+
+export function Header() {
+  return <SilkString brand="Silk" links={["Work", "Services", "About", "Contact"]} />;
+}`,
+    props: [
+      {
+        name: "brand",
+        type: "string",
+        defaultValue: '"Silk"',
+        description: "Brand text rendered on the left side of the bar.",
+      },
+      {
+        name: "links",
+        type: "string[]",
+        defaultValue: '["Work", "Services", "About", "Contact"]',
+        description: "Navigation labels rendered above elastic SVG strings.",
+      },
+    ],
+    view: <SilkString />,
+  },
+  {
+    slug: "volt-wave",
+    name: "Volt Wave",
+    category: "navbar",
+    description:
+      "High-contrast editorial navigation bar where individual letters roll upward in a staggered GSAP wave on hover or keyboard focus.",
+    engine: "GSAP",
+    motion: false,
+    dependencies: ["gsap"],
+    usage: `import { VoltWave } from "@/components/ui/navbar/volt-wave";
+
+export function Header() {
+  return <VoltWave brand="VOLT" links={["Shop", "Drops", "Lookbook", "Cart"]} />;
+}`,
+    props: [
+      {
+        name: "brand",
+        type: "string",
+        defaultValue: '"VOLT"',
+        description: "Bold italic display wordmark.",
+      },
+      {
+        name: "links",
+        type: "string[]",
+        defaultValue: '["Shop", "Drops", "Lookbook", "Cart"]',
+        description: "Navigation labels split into animated rolling letters.",
+      },
+    ],
+    view: <VoltWave />,
+  },
+  {
+    slug: "focus-frame",
+    name: "Focus Frame",
+    category: "navbar",
+    description:
+      "A camera viewfinder frame that glides smoothly to the hovered or focused link via GSAP while softening inactive links with blur.",
+    engine: "GSAP",
+    motion: false,
+    dependencies: ["gsap"],
+    usage: `import { FocusFrame } from "@/components/ui/navbar/focus-frame";
+
+export function Header() {
+  return <FocusFrame brand="Aperture" links={["Index", "Gallery", "Archive", "Info"]} />;
+}`,
+    props: [
+      {
+        name: "brand",
+        type: "string",
+        defaultValue: '"Aperture"',
+        description: "Brand label displayed on the left side.",
+      },
+      {
+        name: "links",
+        type: "string[]",
+        defaultValue: '["Index", "Gallery", "Archive", "Info"]',
+        description: "Navigation links framed by animated corner reticles.",
+      },
+    ],
+    view: <FocusFrame />,
   },
 ];
 
