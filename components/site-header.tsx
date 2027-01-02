@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { List } from "@phosphor-icons/react";
 import { BrandMark } from "./brand-mark";
 import { SearchCommand } from "./search-command";
@@ -11,43 +12,60 @@ interface SiteHeaderProps {
   showMenuButton?: boolean;
 }
 
-export function SiteHeader({ onMenuClick, showMenuButton = false }: SiteHeaderProps) {
+export function SiteHeader({
+  onMenuClick,
+  showMenuButton = false,
+}: SiteHeaderProps) {
+  const pathname = usePathname();
+  const inComponents = pathname.startsWith("/components");
+
   return (
-    <header className="sticky top-0 z-40 h-16 border-b border-border bg-bg/90 backdrop-blur-md">
-      <div className="flex h-full w-full items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-3">
+    <header className="sticky top-0 z-40 h-14 border-b border-border bg-bg/90 backdrop-blur-md">
+      <div className="grid h-full w-full grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 sm:px-6">
+        {/* Left: menu trigger (mobile), logo, Components link */}
+        <div className="flex min-w-0 items-center gap-3">
           {showMenuButton && (
             <button
               type="button"
               onClick={onMenuClick}
               aria-label="Open navigation menu"
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-surface text-fg-muted transition-colors hover:border-border-strong hover:text-fg lg:hidden"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-surface text-fg-muted transition-colors hover:border-border-strong hover:text-fg lg:hidden"
             >
               <List className="h-4 w-4" aria-hidden />
             </button>
           )}
           <Link
             href="/"
-            className="inline-flex items-center gap-2.5 rounded-lg text-[15px] font-bold tracking-tight text-fg"
+            className="inline-flex shrink-0 items-center gap-2 rounded-lg text-[15px] font-semibold tracking-tight text-fg"
           >
             <BrandMark />
-            <span>Glyder UI</span>
+            <span className="hidden sm:inline">Glyder UI</span>
           </Link>
           <nav
             aria-label="Primary"
-            className="ml-4 hidden items-center gap-1 md:flex"
+            className="ml-2 hidden items-center md:flex"
           >
             <Link
               href="/components"
-              className="rounded-lg px-3 py-1.5 text-sm font-medium text-fg-muted transition-colors hover:bg-surface-subtle hover:text-fg"
+              aria-current={inComponents ? "page" : undefined}
+              className={`rounded-lg px-2.5 py-1 text-[13px] font-medium transition-colors ${
+                inComponents
+                  ? "text-accent"
+                  : "text-fg-muted hover:text-fg"
+              }`}
             >
               Components
             </Link>
           </nav>
         </div>
 
-        <div className="flex items-center gap-2">
+        {/* Center: Search */}
+        <div className="flex items-center justify-center">
           <SearchCommand />
+        </div>
+
+        {/* Right: Theme toggle */}
+        <div className="flex items-center justify-end gap-2">
           <ThemeToggle />
         </div>
       </div>

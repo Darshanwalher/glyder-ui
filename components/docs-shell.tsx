@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { X } from "@phosphor-icons/react";
 import { SiteHeader } from "./site-header";
+import { SiteFooter } from "./site-footer";
 import { DocsSidebar } from "./docs-sidebar";
 import { useFocusTrap } from "./use-focus-trap";
 
@@ -24,7 +25,7 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
   }, [drawerOpen]);
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
+    <div className="flex min-h-screen flex-col bg-bg text-fg">
       <SiteHeader showMenuButton onMenuClick={() => setDrawerOpen(true)} />
 
       {/* Mobile sidebar drawer */}
@@ -41,41 +42,45 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
           />
           <aside
             ref={drawerRef}
-            className="relative z-10 flex h-full w-72 max-w-[85vw] flex-col border-r border-border bg-bg p-5 shadow-2xl"
+            className="relative z-10 flex h-full w-[260px] max-w-[85vw] flex-col border-r border-border bg-bg p-4 shadow-[var(--shadow)]"
           >
-            <div className="mb-5 flex items-center justify-between">
-              <span className="text-sm font-bold tracking-tight">Browse</span>
+            <div className="mb-4 flex items-center justify-between">
+              <span className="text-[13px] font-semibold tracking-tight text-fg">
+                Components
+              </span>
               <button
                 ref={closeBtnRef}
                 type="button"
                 onClick={() => setDrawerOpen(false)}
                 aria-label="Close navigation menu"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface text-fg-muted hover:text-fg"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface text-fg-muted transition-colors hover:border-border-strong hover:text-fg"
               >
                 <X className="h-4 w-4" aria-hidden />
               </button>
             </div>
-            <div className="flex-1 overflow-y-auto">
+            <div className="min-h-0 flex-1">
               <DocsSidebar onNavigate={() => setDrawerOpen(false)} />
             </div>
           </aside>
         </div>
       )}
 
-      <div className="flex w-full gap-8 px-4 sm:px-6 lg:gap-10 lg:px-8">
-        <aside className="hidden w-56 shrink-0 border-r border-border lg:block">
-          <div className="sticky top-16 h-[calc(100vh-4rem)] overflow-y-auto py-8 pr-5">
+      <div className="flex w-full flex-1 gap-8 px-4 sm:px-6 lg:gap-10">
+        <aside className="hidden w-[260px] shrink-0 border-r border-border lg:block">
+          <div className="sticky top-14 h-[calc(100vh-3.5rem)] py-6 pr-4">
             <DocsSidebar />
           </div>
         </aside>
 
         <main
           id="main-content"
-          className="min-w-0 flex-1 py-8 sm:py-10 lg:py-12"
+          className="min-w-0 flex-1 py-6 sm:py-8"
         >
           {children}
         </main>
       </div>
+
+      <SiteFooter />
     </div>
   );
 }

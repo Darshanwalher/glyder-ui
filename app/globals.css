@@ -3,37 +3,30 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #ffffff;
-  --surface: #ffffff;
-  --surface-subtle: #f7f7f7;
-  --border: #e8e8e8;
-  --border-strong: #cfcfcf;
-  --fg: #000000;
-  --fg-muted: #555555;
-  --accent: #000000;
-  --accent-fg: #ffffff; /* text on top of accent */
-  --accent-hover: #262626;
-  --accent-soft: rgb(0 0 0 / 0.05);
-  --accent-border: rgb(0 0 0 / 0.24);
-  --code-bg: #f7f7f7;
+  --ink: #0b0b14;
+  --paper: #f7f7fb;
+
+  --bg: var(--paper);
+  --fg: var(--ink);
+  --surface: var(--paper);
+  --surface-subtle: color-mix(in srgb, var(--ink) 4%, var(--paper));
+  --code-bg: var(--surface-subtle);
+  --border: color-mix(in srgb, var(--ink) 10%, var(--paper));
+  --border-strong: color-mix(in srgb, var(--ink) 24%, var(--paper));
+  --fg-muted: color-mix(in srgb, var(--ink) 68%, var(--paper));
+  --accent: var(--ink);
+  --accent-fg: var(--paper);
+  --accent-hover: color-mix(in srgb, var(--ink) 85%, var(--paper));
+  --accent-soft: color-mix(in srgb, var(--ink) 6%, transparent);
+  --accent-border: color-mix(in srgb, var(--ink) 28%, transparent);
   --shadow: rgb(0 0 0 / 0.14);
 }
 
+/* Dark mode only swaps the two colours. */
 .dark {
-  --bg: #000000;
-  --surface: #0a0a0a;
-  --surface-subtle: #121212;
-  --border: #222222;
-  --border-strong: #3d3d3d;
-  --fg: #ffffff;
-  --fg-muted: #a3a3a3;
-  --accent: #ffffff;
-  --accent-fg: #000000;
-  --accent-hover: #e0e0e0;
-  --accent-soft: rgb(255 255 255 / 0.08);
-  --accent-border: rgb(255 255 255 / 0.32);
-  --code-bg: #0a0a0a;
-  --shadow: rgb(255 255 255 / 0.07);
+  --ink: #f7f7fb;
+  --paper: #000000;
+  --shadow: rgb(0 0 0 / 0.5);
 }
 
 @theme inline {
@@ -51,7 +44,6 @@
   --color-accent-border: var(--accent-border);
   --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
-  --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html {
@@ -67,6 +59,8 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -76,7 +70,7 @@ body {
   h1,
   h2,
   h3 {
-    letter-spacing: -0.03em;
+    letter-spacing: -0.025em;
     text-wrap: balance;
   }
   p {
@@ -85,48 +79,13 @@ body {
 }
 
 ::selection {
-  background: var(--fg);
-  color: var(--bg);
+  background: var(--accent);
+  color: var(--accent-fg);
 }
 
 *:focus-visible {
-  outline: 2px solid var(--fg);
-  outline-offset: 3px;
-}
-
-/* Solid button: add class="btn-premium" */
-@utility btn-premium {
-  background: var(--accent);
-  color: var(--accent-fg);
-  border-radius: 9999px;
-  padding: 0.75rem 1.5rem;
-  font-weight: 600;
-  transition:
-    transform 0.5s var(--ease-premium),
-    box-shadow 0.5s var(--ease-premium),
-    background-color 0.3s;
-  &:hover {
-    background: var(--accent-hover);
-    transform: translateY(-2px);
-    box-shadow: 0 14px 30px -12px var(--shadow);
-  }
-  &:active {
-    transform: translateY(0) scale(0.98);
-  }
-}
-
-/* Card: add class="card-premium" */
-@utility card-premium {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 1.25rem;
-  transition:
-    border-color 0.4s,
-    box-shadow 0.6s var(--ease-premium);
-  &:hover {
-    border-color: var(--accent-border);
-    box-shadow: 0 24px 50px -28px var(--shadow);
-  }
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 /* Subtle thin scrollbars */
@@ -162,14 +121,9 @@ body {
   .marquee-track {
     animation: none !important;
   }
-  .btn-premium,
-  .card-premium {
-    transition: none;
-    transform: none !important;
-  }
 }
 
-/* Shiki dual-theme support with full syntax colors */
+/* Shiki dual-theme support */
 .shiki,
 .shiki span {
   background-color: transparent !important;

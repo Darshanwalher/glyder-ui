@@ -35,31 +35,31 @@ export default async function CategoryPage({
     <div className="min-w-0">
       <nav
         aria-label="Breadcrumb"
-        className="mb-4 flex items-center gap-1.5 text-xs text-fg-muted"
+        className="mb-3 flex items-center gap-1.5 text-[13px] text-fg-muted"
       >
-        <Link href="/" className="hover:text-fg">
+        <Link href="/" className="transition-colors hover:text-fg">
           Home
         </Link>
-        <CaretRight className="h-3.5 w-3.5" aria-hidden />
-        <Link href="/components" className="hover:text-fg">
+        <CaretRight className="h-3.5 w-3.5 opacity-60" aria-hidden />
+        <Link href="/components" className="transition-colors hover:text-fg">
           Components
         </Link>
-        <CaretRight className="h-3.5 w-3.5" aria-hidden />
-        <span className="capitalize text-fg">{meta.label}</span>
+        <CaretRight className="h-3.5 w-3.5 opacity-60" aria-hidden />
+        <span className="font-medium capitalize text-fg">{meta.label}</span>
       </nav>
 
-      <header className="mb-8 flex flex-wrap items-end justify-between gap-3 border-b border-border pb-6">
+      <header className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-border pb-5">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+          <h1 className="text-[32px] font-semibold leading-tight tracking-tight sm:text-[40px]">
             {meta.label}
           </h1>
           {meta.description && (
-            <p className="mt-2 max-w-xl text-sm text-fg-muted sm:text-base">
+            <p className="mt-1.5 max-w-xl text-[15px] text-fg-muted">
               {meta.description}
             </p>
           )}
         </div>
-        <span className="rounded-full border border-border bg-surface px-3 py-1 font-mono text-xs text-fg-muted">
+        <span className="rounded-md border border-border bg-surface px-2.5 py-1 font-mono text-[12px] text-fg-muted">
           {count} {count === 1 ? "component" : "components"}
         </span>
       </header>

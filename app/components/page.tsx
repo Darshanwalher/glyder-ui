@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CaretRight } from "@phosphor-icons/react/dist/ssr";
 import { Gallery } from "../../components/gallery";
-import { components, getCategories } from "../../lib/components";
+import { components } from "../../lib/components";
 
 export const metadata = {
   title: "Components",
@@ -10,48 +10,32 @@ export const metadata = {
 };
 
 export default function ComponentsIndexPage() {
-  const categories = getCategories();
-
   return (
     <div className="min-w-0">
       <nav
         aria-label="Breadcrumb"
-        className="mb-4 flex items-center gap-1.5 text-xs text-fg-muted"
+        className="mb-3 flex items-center gap-1.5 text-[13px] text-fg-muted"
       >
-        <Link href="/" className="hover:text-fg">
+        <Link href="/" className="transition-colors hover:text-fg">
           Home
         </Link>
-        <CaretRight className="h-3.5 w-3.5" aria-hidden />
-        <span className="text-fg">Components</span>
+        <CaretRight className="h-3.5 w-3.5 opacity-60" aria-hidden />
+        <span className="font-medium text-fg">Components</span>
       </nav>
 
-      <header className="mb-6 border-b border-border pb-6">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
-              All components
-            </h1>
-            <p className="mt-2 max-w-xl text-sm text-fg-muted sm:text-base">
-              Preview live, copy the source, or install directly via the shadcn
-              CLI.
-            </p>
-          </div>
-          <span className="rounded-full border border-border bg-surface px-3 py-1 font-mono text-xs text-fg-muted">
-            {components.length} components
-          </span>
+      <header className="mb-4 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="text-[32px] font-semibold leading-tight tracking-tight sm:text-[40px]">
+            All components
+          </h1>
+          <p className="mt-1.5 max-w-xl text-[15px] text-fg-muted">
+            Preview live, copy the source, or install directly via the shadcn
+            CLI.
+          </p>
         </div>
-
-        <div className="mt-5 flex flex-wrap gap-2">
-          {categories.map((cat) => (
-            <Link
-              key={cat.slug}
-              href={`/components/${cat.slug}`}
-              className="rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-fg-muted transition-colors hover:border-accent-border hover:text-accent"
-            >
-              {cat.label} ({cat.count})
-            </Link>
-          ))}
-        </div>
+        <span className="rounded-md border border-border bg-surface px-2.5 py-1 font-mono text-[12px] text-fg-muted">
+          {components.length} total
+        </span>
       </header>
 
       <Gallery />
