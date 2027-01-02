@@ -633,6 +633,38 @@
       "dependencies": [
         "motion"
       ]
+    },
+    {
+      "name": "iris-flood",
+      "type": "registry:ui",
+      "title": "Iris Flood",
+      "files": [
+        {
+          "path": "components/ui/buttons/iris-flood.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/buttons/iris-flood.tsx"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "elastic-hold",
+      "type": "registry:ui",
+      "title": "Elastic Hold",
+      "files": [
+        {
+          "path": "components/ui/buttons/elastic-hold.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/buttons/elastic-hold.tsx"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
     }
   ]
 }
