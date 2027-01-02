@@ -40,6 +40,8 @@ import { ZoomPortal } from "../components/ui/sections/zoom-portal";
 import { LiquidRipple } from "../components/ui/text/liquid-ripple";
 import { WordMorph } from "../components/ui/text/word-morph";
 import { ImagePeek } from "../components/ui/text/image-peek";
+import { IrisFlood } from "../components/ui/buttons/iris-flood";
+import { ElasticHold } from "../components/ui/buttons/elastic-hold";
 
 export interface PropDoc {
   name: string;
@@ -1592,6 +1594,131 @@ export function Statement() {
       },
     ],
     view: <ImagePeek />,
+  },
+  {
+    slug: "iris-flood",
+    name: "Iris Flood",
+    category: "buttons",
+    description:
+      "A cursor-origin circular flood fill button powered by GSAP with synchronized SVG clip text inversion, kinetic arrow roll, specular sheen, and elastic magnetic pull.",
+    engine: "GSAP",
+    motion: false,
+    dependencies: ["gsap", "@gsap/react"],
+    usage: `import { IrisFlood } from "@/components/ui/buttons/iris-flood";
+
+export function Demo() {
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <IrisFlood>Explore work</IrisFlood>
+      <IrisFlood variant="accent">Start project</IrisFlood>
+      <IrisFlood variant="dark">Launch studio</IrisFlood>
+    </div>
+  );
+}`,
+    props: [
+      {
+        name: "children",
+        type: "React.ReactNode",
+        defaultValue: '"Explore work"',
+        description: "Button label content.",
+      },
+      {
+        name: "variant",
+        type: '"default" | "accent" | "dark"',
+        defaultValue: '"default"',
+        description: "Preset color scheme adapting cleanly to light and dark modes.",
+      },
+      {
+        name: "size",
+        type: '"sm" | "default" | "lg"',
+        defaultValue: '"default"',
+        description: "Controls button height, padding, and typography scale.",
+      },
+      {
+        name: "showArrow",
+        type: "boolean",
+        defaultValue: "true",
+        description: "Shows or hides the kinetic sliding arrow icon.",
+      },
+      {
+        name: "magnetic",
+        type: "number",
+        defaultValue: "0.22",
+        description: "Pointer magnetic pull multiplier (set 0 to disable).",
+      },
+    ],
+    view: (
+      <div className="flex flex-wrap items-center justify-center gap-3">
+        <IrisFlood>Explore work</IrisFlood>
+        <IrisFlood variant="accent">Start project</IrisFlood>
+        <IrisFlood variant="dark">Launch studio</IrisFlood>
+      </div>
+    ),
+  },
+  {
+    slug: "elastic-hold",
+    name: "Elastic Hold",
+    category: "buttons",
+    description:
+      "A tactile press-and-hold confirmation button choreographed with GSAP featuring an elastic progress sweep, clipped inverted label & ring, radial spark burst, and drawn checkmark.",
+    engine: "GSAP",
+    motion: false,
+    dependencies: ["gsap", "@gsap/react"],
+    usage: `import { ElasticHold } from "@/components/ui/buttons/elastic-hold";
+
+export function Demo() {
+  return (
+    <ElasticHold
+      label="Hold to confirm"
+      confirmedLabel="Confirmed"
+      variant="accent"
+      onConfirm={() => console.log("Action confirmed")}
+    />
+  );
+}`,
+    props: [
+      {
+        name: "label",
+        type: "string",
+        defaultValue: '"Hold to confirm"',
+        description: "Prompt label displayed in the idle and holding states.",
+      },
+      {
+        name: "confirmedLabel",
+        type: "string",
+        defaultValue: '"Confirmed"',
+        description: "Label revealed alongside the animated checkmark on completion.",
+      },
+      {
+        name: "duration",
+        type: "number",
+        defaultValue: "1200",
+        description: "Milliseconds the button must be held to trigger confirmation.",
+      },
+      {
+        name: "resetDelay",
+        type: "number",
+        defaultValue: "1800",
+        description: "Milliseconds before smoothly resetting back to idle.",
+      },
+      {
+        name: "variant",
+        type: '"default" | "accent" | "destructive"',
+        defaultValue: '"default"',
+        description: "Preset visual scheme for standard, accent, or destructive actions.",
+      },
+      {
+        name: "onConfirm",
+        type: "() => void",
+        description: "Callback invoked once the hold reaches 100%.",
+      },
+    ],
+    view: (
+      <div className="flex flex-wrap items-center justify-center gap-3">
+        <ElasticHold />
+        <ElasticHold variant="accent" label="Hold to launch" confirmedLabel="Launched" />
+      </div>
+    ),
   },
 ];
 

@@ -55,7 +55,7 @@ components/
   site-header.tsx                      # 56px sticky header with centered search & theme toggle
   theme-toggle.tsx                     # Light/dark switcher (persisted in localStorage)
   use-focus-trap.ts                    # Focus trap + restoration hook for dialogs and drawers
-  ui/<category>/<slug>.tsx             # Standalone installable components (41 total)
+  ui/<category>/<slug>.tsx             # Standalone installable components (43 total)
 
 lib/
   components.tsx                       # Single source of truth for component metadata & live previews
@@ -70,7 +70,7 @@ scripts/
 
 public/
   images/peek/                         # Local studio preview images for Image Peek
-  r/*.json                             # Generated shadcn registry payloads (41 items)
+  r/*.json                             # Generated shadcn registry payloads (43 items)
 
 registry.json                          # Static registry manifest with explicit target paths
 ```
@@ -124,7 +124,7 @@ Defined in `app/globals.css`:
 
 ---
 
-## 5. Complete Component Inventory (41 Components)
+## 5. Complete Component Inventory (43 Components)
 
 ### Navbar (`15`)
 
@@ -163,7 +163,7 @@ Defined in `app/globals.css`:
 | `cursor-reveal-list` | Cursor reveal list | `gsap`, `@gsap/react` | `components/ui/cards/cursor-reveal-list.tsx` |
 | `bento-glow-grid` | Bento glow grid | `motion`, `@phosphor-icons/react` | `components/ui/cards/bento-glow-grid.tsx` |
 
-### Buttons (`6`)
+### Buttons (`8`)
 
 | Slug | Title | Dependencies | Path |
 | --- | --- | --- | --- |
@@ -173,6 +173,8 @@ Defined in `app/globals.css`:
 | `corner-button` | Corner button | none | `components/ui/buttons/corner-button.tsx` |
 | `liquid-metal-button` | Liquid Metal | `@paper-design/shaders-react` | `components/ui/buttons/liquid-metal-button.tsx` |
 | `creepy-button` | Creepy button | `motion` | `components/ui/buttons/creepy-button.tsx` |
+| `iris-flood` | Iris Flood | `gsap`, `@gsap/react` | `components/ui/buttons/iris-flood.tsx` |
+| `elastic-hold` | Elastic Hold | `gsap`, `@gsap/react` | `components/ui/buttons/elastic-hold.tsx` |
 
 ### Text (`9`)
 
