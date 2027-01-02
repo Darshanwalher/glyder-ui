@@ -83,7 +83,7 @@ export function SearchCommand() {
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Search components"
-        className="inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border border-border bg-surface px-3 text-sm text-fg-muted transition-colors duration-200 hover:border-border-strong hover:text-fg sm:w-64 sm:justify-between"
+        className="inline-flex h-8 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border border-border bg-surface px-2.5 text-[13px] text-fg-muted transition-colors hover:border-border-strong hover:text-fg sm:w-64 sm:justify-between md:w-72"
       >
         <span className="inline-flex items-center gap-2 whitespace-nowrap">
           <MagnifyingGlass className="h-4 w-4 shrink-0" aria-hidden />
@@ -104,7 +104,7 @@ export function SearchCommand() {
         >
           <div
             ref={dialogRef}
-            className="w-full max-w-lg overflow-hidden rounded-2xl border border-border bg-surface shadow-2xl"
+            className="w-full max-w-lg overflow-hidden rounded-xl border border-border bg-surface shadow-[var(--shadow)]"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-3 border-b border-border px-4 py-3">
