@@ -83,7 +83,7 @@ export function GlideText({
         >
           {text.split(" ").map((word, i) => (
             <span key={`${word}-${i}`} aria-hidden>
-              <span data-word className="inline-block will-change-[transform,opacity]">
+              <span data-word className="inline-block opacity-0 will-change-[transform,opacity] motion-reduce:opacity-100">
                 {word}
               </span>{" "}
             </span>

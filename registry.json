@@ -570,6 +570,69 @@
         "gsap",
         "@gsap/react"
       ]
+    },
+    {
+      "name": "zoom-portal",
+      "type": "registry:ui",
+      "title": "Zoom Portal",
+      "files": [
+        {
+          "path": "components/ui/sections/zoom-portal.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/sections/zoom-portal.tsx"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "liquid-ripple",
+      "type": "registry:ui",
+      "title": "Liquid Ripple",
+      "files": [
+        {
+          "path": "components/ui/text/liquid-ripple.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/text/liquid-ripple.tsx"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "word-morph",
+      "type": "registry:ui",
+      "title": "Word Morph",
+      "files": [
+        {
+          "path": "components/ui/text/word-morph.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/text/word-morph.tsx"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "image-peek",
+      "type": "registry:ui",
+      "title": "Image Peek",
+      "files": [
+        {
+          "path": "components/ui/text/image-peek.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/text/image-peek.tsx"
+        }
+      ],
+      "dependencies": [
+        "motion"
+      ]
     }
   ]
 }
