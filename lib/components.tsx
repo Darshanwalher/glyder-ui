@@ -36,6 +36,10 @@ import { FocusPull } from "../components/ui/text/focus-pull";
 import { WeightWave } from "../components/ui/text/weight-wave";
 import { DriftGallery } from "../components/ui/sections/drift-gallery";
 import { GlideText } from "../components/ui/text/glide-text";
+import { ZoomPortal } from "../components/ui/sections/zoom-portal";
+import { LiquidRipple } from "../components/ui/text/liquid-ripple";
+import { WordMorph } from "../components/ui/text/word-morph";
+import { ImagePeek } from "../components/ui/text/image-peek";
 
 export interface PropDoc {
   name: string;
@@ -1468,6 +1472,126 @@ export function Section() {
       },
     ],
     view: <GlideText scoped />,
+  },
+  {
+    slug: "zoom-portal",
+    name: "Zoom Portal",
+    category: "sections",
+    description:
+      "Scroll directly through the middle letter of a masked SVG headline using exponential GSAP ScrollTrigger zoom to reveal the next section.",
+    engine: "GSAP",
+    motion: false,
+    dependencies: ["gsap", "@gsap/react"],
+    usage: `import { ZoomPortal } from "@/components/ui/sections/zoom-portal";
+
+export function Hero() {
+  return (
+    <ZoomPortal word="ENTER">
+      <p>Welcome inside.</p>
+    </ZoomPortal>
+  );
+}`,
+    props: [
+      {
+        name: "word",
+        type: "string",
+        defaultValue: '"ENTER"',
+        description: "Uppercase word whose center letter forms the zoom portal (e.g. T or I).",
+      },
+      {
+        name: "children",
+        type: "React.ReactNode",
+        description: "Content revealed inside the gradient backdrop behind the mask.",
+      },
+      {
+        name: "scoped",
+        type: "boolean",
+        defaultValue: "false",
+        description: "Runs inside an internal scroll container for contained previews.",
+      },
+    ],
+    view: <ZoomPortal scoped />,
+  },
+  {
+    slug: "liquid-ripple",
+    name: "Liquid Ripple",
+    category: "text",
+    description:
+      "Interactive SVG turbulence displacement text that ripples like water based on cursor velocity and settles cleanly to crisp glyphs.",
+    engine: "GSAP",
+    motion: false,
+    dependencies: ["gsap", "@gsap/react"],
+    usage: `import { LiquidRipple } from "@/components/ui/text/liquid-ripple";
+
+export function Title() {
+  return <LiquidRipple text="Liquid" />;
+}`,
+    props: [
+      {
+        name: "text",
+        type: "string",
+        defaultValue: '"Liquid"',
+        description: "Display word perturbed by the animated SVG displacement filter.",
+      },
+    ],
+    view: <LiquidRipple text="Liquid" />,
+  },
+  {
+    slug: "word-morph",
+    name: "Word Morph",
+    category: "text",
+    description:
+      "Seamless looping word transitions where each term melts into the next through a gooey SVG blur and alpha threshold filter. Hover to pause.",
+    engine: "GSAP",
+    motion: false,
+    dependencies: ["gsap", "@gsap/react"],
+    usage: `import { WordMorph } from "@/components/ui/text/word-morph";
+
+export function Headline() {
+  return <WordMorph words={["Design", "Motion", "Craft", "Glyder"]} />;
+}`,
+    props: [
+      {
+        name: "words",
+        type: "string[]",
+        defaultValue: '["Design", "Motion", "Craft", "Glyder"]',
+        description: "Ordered list of words morphed continuously in a loop.",
+      },
+    ],
+    view: <WordMorph />,
+  },
+  {
+    slug: "image-peek",
+    name: "Image Peek",
+    category: "text",
+    description:
+      "Inline editorial typography where hovering, clicking, or focusing highlighted words reveals a spring-tracked preview card that leans into pointer velocity.",
+    engine: "Motion",
+    motion: true,
+    dependencies: ["motion"],
+    usage: `import { ImagePeek } from "@/components/ui/text/image-peek";
+
+export function Statement() {
+  return (
+    <ImagePeek
+      parts={[
+        { text: "We design" },
+        { text: "brands", art: "linear-gradient(135deg,#2b3bd6,#aab4ff)" },
+        { text: "and craft" },
+        { text: "motion", art: "linear-gradient(135deg,#3ecf8e,#0b3b34)" },
+      ]}
+    />
+  );
+}`,
+    props: [
+      {
+        name: "parts",
+        type: "PeekPart[]",
+        defaultValue: "7 built-in parts",
+        description: "Sentence segments with { text, image?, art? }. Segments with image or art become interactive.",
+      },
+    ],
+    view: <ImagePeek />,
   },
 ];
 
